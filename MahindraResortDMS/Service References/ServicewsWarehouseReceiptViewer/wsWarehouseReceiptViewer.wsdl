@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetServerDate">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServerDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetServerDateResult" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWarehouseReceiptDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="MobileNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetWarehouseReceiptDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetWarehouseReceiptDetailsResult" type="tns:ArrayOfSTP_GetWarehouseDetailsResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTP_GetWarehouseDetailsResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STP_GetWarehouseDetailsResult" nillable="true" type="tns:STP_GetWarehouseDetailsResult" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STP_GetWarehouseDetailsResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="AgencyName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFStatus" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHCartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHFolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHFormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RejectReason" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetManualWarehouseReceiptDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="MobileNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetManualWarehouseReceiptDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetManualWarehouseReceiptDetailsResult" type="tns:ArrayOfSTP_GetManualWarehouseDetailsResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTP_GetManualWarehouseDetailsResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STP_GetManualWarehouseDetailsResult" nillable="true" type="tns:STP_GetManualWarehouseDetailsResult" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STP_GetManualWarehouseDetailsResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="AgencyName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFStatus" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHCartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHFolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHFormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetChurnDumpDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="MobileNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetChurnDumpDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetChurnDumpDetailsResult" type="tns:ArrayOfSTP_GetChurnDumpDetailsResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTP_GetChurnDumpDetailsResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STP_GetChurnDumpDetailsResult" nillable="true" type="tns:STP_GetChurnDumpDetailsResult" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STP_GetChurnDumpDetailsResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ChurnDumpID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="AgencyName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CartonNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FolderNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FormNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="WHName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="BoxCat" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OldDocID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="InwardDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CaceptDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ACTDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DOD" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IsWarehouseDone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IsInwardDone" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetInwardDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="MobileNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetInwardDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetInwardDetailsResult" type="tns:ArrayOfSTP_Viewer_GetInwardDetailsResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTP_Viewer_GetInwardDetailsResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STP_Viewer_GetInwardDetailsResult" nillable="true" type="tns:STP_Viewer_GetInwardDetailsResult" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STP_Viewer_GetInwardDetailsResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CartonNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AgencyName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="WHName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="InwardDoneBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="InwardDoneOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="IsPrintingDone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrintingDoneby" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PrintingDoneOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrintedBarcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IsSegregationDone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SegregationDoneBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SegregationDoneOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="IsMissingEntryDone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MissingEntryDoneBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MIssingEntryDoneOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="IsReceiptDone" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetServerDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerDate" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetWarehouseReceiptDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetWarehouseReceiptDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetWarehouseReceiptDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetWarehouseReceiptDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetManualWarehouseReceiptDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetManualWarehouseReceiptDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetManualWarehouseReceiptDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetManualWarehouseReceiptDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetChurnDumpDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetChurnDumpDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetChurnDumpDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetChurnDumpDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetInwardDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetInwardDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetInwardDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetInwardDetailsResponse" />
+  </wsdl:message>
+  <wsdl:portType name="wsWarehouseReceiptViewerSoap">
+    <wsdl:operation name="GetServerDate">
+      <wsdl:input message="tns:GetServerDateSoapIn" />
+      <wsdl:output message="tns:GetServerDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetWarehouseReceiptDetails">
+      <wsdl:input message="tns:GetWarehouseReceiptDetailsSoapIn" />
+      <wsdl:output message="tns:GetWarehouseReceiptDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetManualWarehouseReceiptDetails">
+      <wsdl:input message="tns:GetManualWarehouseReceiptDetailsSoapIn" />
+      <wsdl:output message="tns:GetManualWarehouseReceiptDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChurnDumpDetails">
+      <wsdl:input message="tns:GetChurnDumpDetailsSoapIn" />
+      <wsdl:output message="tns:GetChurnDumpDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetInwardDetails">
+      <wsdl:input message="tns:GetInwardDetailsSoapIn" />
+      <wsdl:output message="tns:GetInwardDetailsSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsWarehouseReceiptViewerSoap" type="tns:wsWarehouseReceiptViewerSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetServerDate">
+      <soap:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWarehouseReceiptDetails">
+      <soap:operation soapAction="http://tempuri.org/GetWarehouseReceiptDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetManualWarehouseReceiptDetails">
+      <soap:operation soapAction="http://tempuri.org/GetManualWarehouseReceiptDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetChurnDumpDetails">
+      <soap:operation soapAction="http://tempuri.org/GetChurnDumpDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInwardDetails">
+      <soap:operation soapAction="http://tempuri.org/GetInwardDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsWarehouseReceiptViewerSoap12" type="tns:wsWarehouseReceiptViewerSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetServerDate">
+      <soap12:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetWarehouseReceiptDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetWarehouseReceiptDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetManualWarehouseReceiptDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetManualWarehouseReceiptDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetChurnDumpDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetChurnDumpDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetInwardDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetInwardDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsWarehouseReceiptViewer">
+    <wsdl:port name="wsWarehouseReceiptViewerSoap" binding="tns:wsWarehouseReceiptViewerSoap">
+      <soap:address location="http://localhost:52901/WebService/wsWarehouseReceiptViewer.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsWarehouseReceiptViewerSoap12" binding="tns:wsWarehouseReceiptViewerSoap12">
+      <soap12:address location="http://localhost:52901/WebService/wsWarehouseReceiptViewer.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

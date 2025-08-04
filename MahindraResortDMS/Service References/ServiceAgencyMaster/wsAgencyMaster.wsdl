@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetServerDate">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServerDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetServerDateResult" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllAgencies">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllAgenciesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllAgenciesResult" type="tns:ArrayOfTblAgencyMaster" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblAgencyMaster">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblAgencyMaster" nillable="true" type="tns:tblAgencyMaster" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblAgencyMaster">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="AgencyName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAgencyByID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AgencyId" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAgencyByIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAgencyByIDResult" type="tns:tblAgencyMaster" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertIntoTblAgencyMaster">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objtoinsert" type="tns:tblAgencyMaster" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertIntoTblAgencyMasterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertIntoTblAgencyMasterResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateIntoTblAgencyMaster">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objtoUpdate" type="tns:tblAgencyMaster" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateIntoTblAgencyMasterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateIntoTblAgencyMasterResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteAgency">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="agencyid" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="LoginId" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteAgencyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteAgencyResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckAgency">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="_AgencyName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckAgencyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckAgencyResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetServerDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerDate" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllAgenciesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllAgencies" />
+  </wsdl:message>
+  <wsdl:message name="GetAllAgenciesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllAgenciesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAgencyByIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAgencyByID" />
+  </wsdl:message>
+  <wsdl:message name="GetAgencyByIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAgencyByIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertIntoTblAgencyMasterSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertIntoTblAgencyMaster" />
+  </wsdl:message>
+  <wsdl:message name="InsertIntoTblAgencyMasterSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertIntoTblAgencyMasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateIntoTblAgencyMasterSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateIntoTblAgencyMaster" />
+  </wsdl:message>
+  <wsdl:message name="UpdateIntoTblAgencyMasterSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateIntoTblAgencyMasterResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteAgencySoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteAgency" />
+  </wsdl:message>
+  <wsdl:message name="DeleteAgencySoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteAgencyResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckAgencySoapIn">
+    <wsdl:part name="parameters" element="tns:CheckAgency" />
+  </wsdl:message>
+  <wsdl:message name="CheckAgencySoapOut">
+    <wsdl:part name="parameters" element="tns:CheckAgencyResponse" />
+  </wsdl:message>
+  <wsdl:portType name="wsAgencyMasterSoap">
+    <wsdl:operation name="GetServerDate">
+      <wsdl:input message="tns:GetServerDateSoapIn" />
+      <wsdl:output message="tns:GetServerDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAgencies">
+      <wsdl:input message="tns:GetAllAgenciesSoapIn" />
+      <wsdl:output message="tns:GetAllAgenciesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAgencyByID">
+      <wsdl:input message="tns:GetAgencyByIDSoapIn" />
+      <wsdl:output message="tns:GetAgencyByIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntoTblAgencyMaster">
+      <wsdl:input message="tns:InsertIntoTblAgencyMasterSoapIn" />
+      <wsdl:output message="tns:InsertIntoTblAgencyMasterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIntoTblAgencyMaster">
+      <wsdl:input message="tns:UpdateIntoTblAgencyMasterSoapIn" />
+      <wsdl:output message="tns:UpdateIntoTblAgencyMasterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAgency">
+      <wsdl:input message="tns:DeleteAgencySoapIn" />
+      <wsdl:output message="tns:DeleteAgencySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAgency">
+      <wsdl:input message="tns:CheckAgencySoapIn" />
+      <wsdl:output message="tns:CheckAgencySoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsAgencyMasterSoap" type="tns:wsAgencyMasterSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetServerDate">
+      <soap:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAgencies">
+      <soap:operation soapAction="http://tempuri.org/GetAllAgencies" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAgencyByID">
+      <soap:operation soapAction="http://tempuri.org/GetAgencyByID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntoTblAgencyMaster">
+      <soap:operation soapAction="http://tempuri.org/InsertIntoTblAgencyMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIntoTblAgencyMaster">
+      <soap:operation soapAction="http://tempuri.org/UpdateIntoTblAgencyMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAgency">
+      <soap:operation soapAction="http://tempuri.org/DeleteAgency" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAgency">
+      <soap:operation soapAction="http://tempuri.org/CheckAgency" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsAgencyMasterSoap12" type="tns:wsAgencyMasterSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetServerDate">
+      <soap12:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAgencies">
+      <soap12:operation soapAction="http://tempuri.org/GetAllAgencies" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAgencyByID">
+      <soap12:operation soapAction="http://tempuri.org/GetAgencyByID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntoTblAgencyMaster">
+      <soap12:operation soapAction="http://tempuri.org/InsertIntoTblAgencyMaster" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIntoTblAgencyMaster">
+      <soap12:operation soapAction="http://tempuri.org/UpdateIntoTblAgencyMaster" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAgency">
+      <soap12:operation soapAction="http://tempuri.org/DeleteAgency" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAgency">
+      <soap12:operation soapAction="http://tempuri.org/CheckAgency" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsAgencyMaster">
+    <wsdl:port name="wsAgencyMasterSoap" binding="tns:wsAgencyMasterSoap">
+      <soap:address location="http://localhost:52901/WebServices/wsAgencyMaster.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsAgencyMasterSoap12" binding="tns:wsAgencyMasterSoap12">
+      <soap12:address location="http://localhost:52901/WebServices/wsAgencyMaster.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

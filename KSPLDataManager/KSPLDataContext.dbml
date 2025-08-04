@@ -1,0 +1,1553 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="AirtelMHChurnDemo" Class="KSPLDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=103.224.243.71,1700;Initial Catalog=AirtelMHChurnDemo;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="IdeaMHChurnDemoConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.tblConfiguration" Member="tblConfigurations">
+    <Type Name="tblConfiguration">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Circle" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReportPath" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="PickupTime" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ColourScanFileUploadPath" Type="System.String" DbType="VarChar(300)" CanBeNull="true" />
+      <Column Name="ColorScanPeakTimeStart" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ColorScanPeakTimeEnd" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblUsers" Member="tblUsers">
+    <Type Name="tblUser">
+      <Column Name="UserID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UserName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FirstName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="RegionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RoleID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="IsFirstLogin" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="PasswordExpiryDays" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="SpokeId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PasswordExpiry" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="LoginStatus" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="LoginTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="EmployeeCode" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="AgencyID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="IsUserBlocked" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblUserRegionRelation" Member="tblUserRegionRelations">
+    <Type Name="tblUserRegionRelation">
+      <Column Name="USRID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RegionId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UserId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblSpokeMaster" Member="tblSpokeMasters">
+    <Type Name="tblSpokeMaster">
+      <Column Name="SpokeID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="SpokeName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="HubID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblRoleMaster" Member="tblRoleMasters">
+    <Type Name="tblRoleMaster">
+      <Column Name="RoleID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RoleName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblRegionMaster" Member="tblRegionMasters">
+    <Type Name="tblRegionMaster" Id="ID2">
+      <Column Name="RegionID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RegionName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="RegionCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="SpokeId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AOCount" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_GetCourierDetailsWL" Member="V_GetCourierDetailsWLs">
+    <Type Name="V_GetCourierDetailsWL">
+      <Column Name="AryanReceivedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="GrandSoftCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="GrandPhysicalCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FileName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BatchSoftCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="BatchPhysicalCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="RegionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CourierDetailID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_MobileNoDetailsByFolderFormNo" Member="V_MobileNoDetailsByFolderFormNos">
+    <Type Name="V_MobileNoDetailsByFolderFormNo">
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceiptID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceiptDetailID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblReceiptBox" Member="tblReceiptBoxes">
+    <Type Name="tblReceiptBox">
+      <Column Name="ReceiptBoxID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Login" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="LoginTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="BarcodeFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="Active" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblReceiptBoxPulp" Member="tblReceiptBoxPulps">
+    <Type Name="tblReceiptBoxPulp">
+      <Column Name="ReceiptBoxID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Login" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="LoginTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="BarcodeFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="Active" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblCartonMaster" Member="tblCartonMasters">
+    <Type Name="tblCartonMaster">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Circle" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NoOfFolders" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_ReceiptBox" Member="V_ReceiptBoxes">
+    <Type Name="V_ReceiptBox">
+      <Column Name="ReceiptBoxID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Login" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="LoginTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Display" Type="System.String" DbType="VarChar(176)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_ReceiptBoxPulp" Member="V_ReceiptBoxPulps">
+    <Type Name="V_ReceiptBoxPulp">
+      <Column Name="ReceiptBoxID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Login" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="LoginTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Display" Type="System.String" DbType="VarChar(176)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblMainMenuMaster" Member="tblMainMenuMasters">
+    <Type Name="tblMainMenuMaster">
+      <Column Name="MenuID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MenuName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ControlName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblMenuMaster" Member="tblMenuMasters">
+    <Type Name="tblMenuMaster">
+      <Column Name="MenuID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MenuName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ControlName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="MainMenuID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblMenuRoleRelation" Member="tblMenuRoleRelations">
+    <Type Name="tblMenuRoleRelation">
+      <Column Name="MRID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RoleID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MenuID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblActiveReceipt" Member="tblActiveReceipts">
+    <Type Name="tblActiveReceipt" Id="ID1">
+      <Column Name="ReceiptID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Oldbarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="LName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblTobepulpReceipt" Member="tblTobepulpReceipts">
+    <Type Name="tblTobepulpReceipt">
+      <Column Name="ReceiptID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Oldbarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="LName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblActivationDump" Member="tblActivationDumps">
+    <Type Name="tblActivationDump">
+      <Column Name="DumpID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="EntryDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="FName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="LName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Month" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="OldBarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="UNIQUEKEY" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="BOX_NO_IDEA" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Remarks" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReceiptID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Category" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_WarehouseIndexingViewer" Member="V_WarehouseIndexingViewers">
+    <Type Name="V_WarehouseIndexingViewer">
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="[Old Barcode]" Member="Old_Barcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="[New Barcode]" Member="New_Barcode" Type="System.String" DbType="VarChar(152)" CanBeNull="true" />
+      <Column Name="Warehousereceiptdoneby" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Warehousereceiptdoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="[Form Status]" Member="Form_Status" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_WarehouseIndexingViewer" Member="V_WarehouseIndexingViewer1s">
+    <Type Name="V_WarehouseIndexingViewer1">
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="[Old Barcode]" Member="Old_Barcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="[New Barcode]" Member="New_Barcode" Type="System.String" DbType="VarChar(152)" CanBeNull="true" />
+      <Column Name="Warehousereceiptdoneby" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Warehousereceiptdoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="[Form Status]" Member="Form_Status" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_BoxPrint" Member="V_BoxPrints">
+    <Type Name="V_BoxPrint">
+      <Column Name="ReceiptID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Oldbarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Receiptdoneby" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Receiptdoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="[Form Status]" Member="Form_Status" Type="System.String" DbType="VarChar(3) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_ActivationDumpViewer" Member="V_ActivationDumpViewers">
+    <Type Name="V_ActivationDumpViewer">
+      <Column Name="MobileNumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FirstName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="LastName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="OldBarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Month" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_ReceiptReport" Member="V_ReceiptReports">
+    <Type Name="V_ReceiptReport">
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Oldbarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="LName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFType" Type="System.String" DbType="VarChar(8) NOT NULL" CanBeNull="false" />
+      <Column Name="ReceiptDoneBy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReceiptDoneDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblAgencyMaster" Member="tblAgencyMasters">
+    <Type Name="tblAgencyMaster">
+      <Column Name="AgencyID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AgencyName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblCartonConfiguration" Member="tblCartonConfigurations">
+    <Type Name="tblCartonConfiguration">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AgencyID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FolderSize" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FormSize" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_CartonConfiguration" Member="V_CartonConfigurations">
+    <Type Name="V_CartonConfiguration">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AgencyID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="FolderSize" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FormSize" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="lblFolder" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblWHType" Member="tblWHTypes">
+    <Type Name="tblWHType">
+      <Column Name="ID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgencyId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblCAFStatus" Member="tblCAFStatus">
+    <Type Name="tblCAFStatus">
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Series" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Color" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="DisplayLabel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblRetrivedCartonMaster" Member="tblRetrivedCartonMasters">
+    <Type Name="tblRetrivedCartonMaster">
+      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="NoOfFolders" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblRetrived" Member="tblRetriveds">
+    <Type Name="tblRetrived">
+      <Column Name="RetrivedID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="GivenTo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="GivenDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ReasonForRetrival" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="Received" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ReceivedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceivedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ReceivedCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceivedFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceivedFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblRetrivedBox" Member="tblRetrivedBoxes">
+    <Type Name="tblRetrivedBox">
+      <Column Name="RetriviedBoxID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="BarcodeFlag" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_RetrivedBox" Member="V_RetrivedBoxes">
+    <Type Name="V_RetrivedBox">
+      <Column Name="RetriviedBoxID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Display" Type="System.String" DbType="VarChar(176)" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.V_WarehouseRetrivalBulkUpload" Member="V_WarehouseRetrivalBulkUploads">
+    <Type Name="V_WarehouseRetrivalBulkUpload">
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Remark" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblBoxCategory" Member="tblBoxCategories">
+    <Type Name="tblBoxCategory">
+      <Column Name="BoxCategoryID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="BoxCategory" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="WHNameId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblWarehouseManualReceipt" Member="tblWarehouseManualReceipts">
+    <Type Name="tblWarehouseManualReceipt">
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BoxCat" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblWarehouseReceipt" Member="tblWarehouseReceipts">
+    <Type Name="tblWarehouseReceipt">
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="AgencyID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="InwardID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsRetrieved" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="RetrievedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RetrievedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="OldCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OldFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OldFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcodeEntryStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RejectReason" Type="System.String" DbType="VarChar(300)" CanBeNull="true" />
+      <Column Name="AuditDoneBy" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AuditDoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.tblRejectReasons" Member="tblRejectReasons">
+    <Type Name="tblRejectReason">
+      <Column Name="RejectReasonID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="RejectReasons" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.STP_CheckReceipt_Mobile_AgainstFolder" Method="STP_CheckReceipt_Mobile_AgainstFolder">
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="FolderNo" Parameter="folderNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="RegionID" Parameter="regionID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_CheckReceipt_Mobile_AgainstFolderResult">
+      <Column Name="ReceiptId" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_CheckReceipt_Mobile_AlreadyDone" Method="STP_CheckReceipt_Mobile_AlreadyDone">
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReceivedDate" Parameter="receivedDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="RegionID" Parameter="regionID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_CheckReceipt_Mobile_AlreadyDoneResult">
+      <Column Name="ReceiptID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ActivationDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IMSINo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Dealer" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="CoID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SimNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReceivedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="RegionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MNPFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="AduitorID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DataEntryFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="DataEntryDocID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SkyPackID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CourierDetailID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CourierMasterID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceiptStatus" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="RejectReason" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="RejectionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="OM_ForeignNational" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="IsSimexReceipt" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="SrStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ReplacementReason" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="LastRecharge" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="LastCall" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AlternateNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="DistStamp" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CafAttached" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="FirAttached" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Fname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Mname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Lname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IdeaFname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IdeaMname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IdeaLname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NameMatchStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Address1" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Address2" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="City" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="OldNumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CorrectionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CsvFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="CsvDoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CsvDoneBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="IsRetrived" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OldCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OldFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OldFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RetrivedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Retrivedby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFSubmissionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="isCafDateMismatch" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="SpokeId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DistId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PickUpType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsHOReceived" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="HOReceivedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="HOReceivedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AOAcceptanceBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AOAcceptanceDoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AOAcceptanceStatus" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="AOARejectReason" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="isCrystalEntryDone" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="CrystalEntryDoneby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrystalEntryDoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CrystalEntryModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrystalEntryModifiedon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="OldReceiptStatus" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="OldRejectReason" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="OldOM_ForeignNational" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="AuditCorrectionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="isWareHouseInward" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="WareHouseInwardDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="WICreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WICreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="WIModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WIModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsImageBasedAudit" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="Pages" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="FileSize" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="KeyStrokeFileName" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="scanFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="ScanTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="scanfileID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrystalFirstName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CrystalSimNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="MismatchFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="IsFTAPending" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="FTADoneBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FTADoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CorrectionDoneBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SimexOldSimNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="SimexNewSimNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="SimexAmtReceived" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SimexAddProof" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="SimexPhotoProof" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="HandedOverToAgency" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SkymailIndexNo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IsWareHouseReceipt" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="SupportingDataDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NameInIdeaDump" Type="System.String" DbType="VarChar(300)" CanBeNull="true" />
+      <Column Name="IsNameMatched" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ErrorRemark" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="DMSCodeStatus" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="ColorScanFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="POADocNo" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="POIDocNo" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_CheckReceiptAgainstFolderFormNo" Method="STP_CheckReceiptAgainstFolderFormNo">
+    <Parameter Name="FolderNo" Parameter="folderNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="FormNo" Parameter="formNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_CheckReceiptAgainstFolderFormNoResult">
+      <Column Name="ReceiptID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="BatchNo" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ActivationDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IMSINo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Dealer" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="CoID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SimNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReceivedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="RegionID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MNPFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="AduitorID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DataEntryFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="DataEntryDocID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SkyPackID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CourierDetailID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CourierMasterID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceiptStatus" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="RejectReason" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="RejectionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="OM_ForeignNational" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="IsSimexReceipt" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="SrStatus" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ReplacementReason" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="LastRecharge" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="LastCall" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AlternateNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="DistStamp" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CafAttached" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="FirAttached" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Fname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Mname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Lname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IdeaFname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IdeaMname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IdeaLname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="NameMatchStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Address1" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Address2" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="City" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="OldNumber" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CorrectionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CsvFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="CsvDoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CsvDoneBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="IsRetrived" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="OldCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OldFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="OldFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RetrivedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Retrivedby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFSubmissionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="isCafDateMismatch" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="SpokeId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="DistId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="PickUpType" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsHOReceived" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="HOReceivedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="HOReceivedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AOAcceptanceBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="AOAcceptanceDoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="AOAcceptanceStatus" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="AOARejectReason" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="isCrystalEntryDone" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="CrystalEntryDoneby" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrystalEntryDoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CrystalEntryModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrystalEntryModifiedon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="OldReceiptStatus" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="OldRejectReason" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="OldOM_ForeignNational" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="AuditCorrectionDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="isWareHouseInward" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="WareHouseInwardDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="WICreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WICreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="WIModifiedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WIModifiedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsImageBasedAudit" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="Pages" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="FileSize" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="KeyStrokeFileName" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="scanFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="ScanTime" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="scanfileID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CrystalFirstName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CrystalSimNo" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="MismatchFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="IsFTAPending" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="FTADoneBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FTADoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CorrectionDoneBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SimexOldSimNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="SimexNewSimNo" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="SimexAmtReceived" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SimexAddProof" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="SimexPhotoProof" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="HandedOverToAgency" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="SkymailIndexNo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IsWareHouseReceipt" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="SupportingDataDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="NameInIdeaDump" Type="System.String" DbType="VarChar(300)" CanBeNull="true" />
+      <Column Name="IsNameMatched" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ErrorRemark" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="DMSCodeStatus" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="ColorScanFlag" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="POADocNo" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="POIDocNo" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_CheckReceipt_Mobile_AgainstFolderForm" Method="STP_CheckReceipt_Mobile_AgainstFolderForm">
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="FolderNo" Parameter="folderNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="FormNo" Parameter="formNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType IdRef="ID1" />
+  </Function>
+  <Function Name="dbo.STP_GetUserRegion" Method="STP_GetUserRegion">
+    <Parameter Name="UserId" Parameter="userId" Type="System.Int64" DbType="BigInt" />
+    <ElementType IdRef="ID2" />
+  </Function>
+  <Function Name="dbo.STP_AssignControls" Method="STP_AssignControls">
+    <Parameter Name="RoleID" Parameter="roleID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="MenuID" Parameter="menuID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="Active" Parameter="active" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="ModifiedBy" Parameter="modifiedBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="flag" Type="System.Int64" DbType="BigInt" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_CheckControlPermission" Method="STP_CheckControlPermission">
+    <Parameter Name="RoleID" Parameter="roleID" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_CheckControlPermissionResult">
+      <Column Name="MenuID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="MenuName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="ControlName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="MainMenuID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_MenuRoleRelation" Method="STP_MenuRoleRelation">
+    <Parameter Name="rid" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_MenuRoleRelationResult">
+      <Column Name="MenuID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="MenuName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="RoleId" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="SerialID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Active" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_GetReverseUploadingReport" Method="STP_GetReverseUploadingReport">
+    <Parameter Name="CAFType" Parameter="cAFType" Type="System.Byte" DbType="TinyInt" />
+    <Parameter Name="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="toDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="STP_GetReverseUploadingReportResult">
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Oldbarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFType" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_GetChurnSegregationReport" Method="STP_GetChurnSegregationReport">
+    <Parameter Name="CAFType" Parameter="cAFType" Type="System.Byte" DbType="TinyInt" />
+    <Parameter Name="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="toDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="STP_GetChurnSegregationReportResult">
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="LName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Month" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="DOC_ID_N" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="UNIQUEKEY" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="BOX_NO_IDEA" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="REMARKS" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Final_CAF_Type" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ReceiptID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="UserName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Active" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="RackNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_GetSummaryReport" Method="STP_GetSummaryReport">
+    <Parameter Name="RackNo" Parameter="rackNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_GetSummaryReportResult">
+      <Column Name="ActiveIndexingDone" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TobepulpIndexingDone" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IndexingPending" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="RackNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Inward_GetDumpDetailsOnCartonNo" Method="STP_Inward_GetDumpDetailsOnCartonNo">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="AgencyId" Parameter="agencyId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
+    <Parameter Name="RetunStatus" Parameter="retunStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <ElementType Name="STP_Inward_GetDumpDetailsOnCartonNoResult">
+      <Column Name="ChurnDumpID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgencyName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_MissingReceipt_UpdateMissingFlag" Method="STP_MissingReceipt_UpdateMissingFlag">
+    <Parameter Name="InwardID" Parameter="inwardID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="MissingEntryDoneBy" Parameter="missingEntryDoneBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
+    <Parameter Name="RetunStatus" Parameter="retunStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_CartonReassignment_GetAllActiveCartons" Method="STP_CartonReassignment_GetAllActiveCartons">
+    <Parameter Name="UserId" Parameter="userId" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_CartonReassignment_GetAllActiveCartonsResult">
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_CartonReassignment_ReassignCartonsToNewUser" Method="STP_CartonReassignment_ReassignCartonsToNewUser">
+    <Parameter Name="CartonNoList" Parameter="cartonNoList" Type="System.String" DbType="VarChar(500)" />
+    <Parameter Name="AssignUserId" Parameter="assignUserId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ModifiedBy" Parameter="modifiedBy" Type="System.Int64" DbType="BigInt" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_Receipt_GetActiveCartonLisTOnUserId" Method="STP_Receipt_GetActiveCartonLisTOnUserId">
+    <Parameter Name="CafBarcode" Parameter="cafBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CAFStatusID" Parameter="cAFStatusID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_Receipt_GetActiveCartonLisTOnUserIdResult">
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_MissingReceipt_GetCAFDetailsCafBarcode" Method="STP_MissingReceipt_GetCAFDetailsCafBarcode">
+    <Parameter Name="CafBarcode" Parameter="cafBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="ReturnStatus" Parameter="returnStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(200)" Direction="InOut" />
+    <ElementType Name="STP_MissingReceipt_GetCAFDetailsCafBarcodeResult">
+      <Column Name="InwardID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AgencyID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_MissingReceipt_GetCAFDetailsOnMobileNo" Method="STP_MissingReceipt_GetCAFDetailsOnMobileNo">
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReturnStatus" Parameter="returnStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(200)" Direction="InOut" />
+    <ElementType Name="STP_MissingReceipt_GetCAFDetailsOnMobileNoResult">
+      <Column Name="InwardID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AgencyID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Reports_InwardReport" Method="STP_Reports_InwardReport">
+    <Parameter Name="FromDate" Parameter="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ToDate" Parameter="toDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="STP_Reports_InwardReportResult">
+      <Column Name="Agency" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgencyReceiptDoneby" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="AgencyReceiptDoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="BarcodeNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Reports_MissingReport" Method="STP_Reports_MissingReport">
+    <Parameter Name="FromDate" Parameter="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ToDate" Parameter="toDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="STP_Reports_MissingReportResult">
+      <Column Name="Agency" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgencyReceiptDoneby" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="AgencyReceiptDoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="BarcodeNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="MissingEntryDoneBy" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="MIssingEntryDoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Reports_SegregationReport" Method="STP_Reports_SegregationReport">
+    <Parameter Name="FromDate" Parameter="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ToDate" Parameter="toDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="STP_Reports_SegregationReportResult">
+      <Column Name="Agency" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="AgencyReceiptDoneby" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="AgencyReceiptDoneon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="BarcodeNo" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="SegregationDoneby" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="SegregationDoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Viewer_GetInwardDetails" Method="STP_Viewer_GetInwardDetails">
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_Viewer_GetInwardDetailsResult">
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="AgencyName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="InwardDoneBy" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="InwardDoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsPrintingDone" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
+      <Column Name="PrintingDoneby" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="PrintingDoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PrintedBarcode" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="IsSegregationDone" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
+      <Column Name="SegregationDoneBy" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="SegregationDoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsMissingEntryDone" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
+      <Column Name="MissingEntryDoneBy" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="MIssingEntryDoneOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsReceiptDone" Type="System.String" DbType="VarChar(7) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Receipt_GetMaxActiveFolderFormNoOnCartonNo" Method="STP_Receipt_GetMaxActiveFolderFormNoOnCartonNo">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CAFStatusID" Parameter="cAFStatusID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_Receipt_GetMaxActiveFolderFormNoOnCartonNoResult">
+      <Column Name="ReceiptBoxID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceiptDoneCount" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Reports_IncompleteCartonReport" Method="STP_Reports_IncompleteCartonReport">
+    <ElementType Name="STP_Reports_IncompleteCartonReportResult">
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderCreatedDate" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="FolderCreatedBy" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Reports_CompleteCartonReport" Method="STP_Reports_CompleteCartonReport">
+    <Parameter Name="FromDate" Parameter="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ToDate" Parameter="toDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="STP_Reports_CompleteCartonReportResult">
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderCreatedDate" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+      <Column Name="FolderCreatedBy" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Reports_GetHourlyProductivityReceiptReport" Method="STP_Reports_GetHourlyProductivityReceiptReport">
+    <Parameter Name="SelecteDate" Parameter="selecteDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="STP_Reports_GetHourlyProductivityReceiptReportResult">
+      <Column Name="WarhouseReceiptOperator" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="TIME7_8" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME8_9" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME9_10" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME10_11" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME11_12" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME12_13" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME13_14" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME14_15" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME15_16" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME16_17" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME17_18" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME18_19" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME19_20" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME20_21" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME21_22" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME22_23" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TIME23_00" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Total" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_BoxPrint_GetAllFoldersOfCarton" Method="STP_BoxPrint_GetAllFoldersOfCarton">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_BoxPrint_GetAllFoldersOfCartonResult">
+      <Column Name="ReceiptBoxID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="NoOfForms" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_BoxPrint_GetWarehouseDetailsOnCartonNoFolderNos" Method="STP_BoxPrint_GetWarehouseDetailsOnCartonNoFolderNos">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="FolderNoList" Parameter="folderNoList" Type="System.String" DbType="VarChar(200)" />
+    <ElementType Name="STP_BoxPrint_GetWarehouseDetailsOnCartonNoFolderNosResult">
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHFolderNo" Type="System.String" DbType="VarChar(2)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="WarehouseReceiptDoneBy" Type="System.String" DbType="VarChar(101) NOT NULL" CanBeNull="false" />
+      <Column Name="WarehouseReceiptDoneDate" Type="System.String" DbType="VarChar(8000)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Receipt_GetUserwiseDailyProductivityCount" Method="STP_Receipt_GetUserwiseDailyProductivityCount">
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_Receipt_GetUserwiseDailyProductivityCountResult">
+      <Column Name="ProductivityCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Get_RetrivedMobileCAF_Details" Method="STP_Get_RetrivedMobileCAF_Details">
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="Codition" Parameter="codition" Type="System.Byte" DbType="TinyInt" />
+    <ElementType Name="STP_Get_RetrivedMobileCAF_DetailsResult">
+      <Column Name="RetrivedID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="GivenTo" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="GivenDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ReasonForRetrival" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="ReceivedBy" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="Received" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ReceivedCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceivedFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceivedFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_CheckDuplicateCartonFolderFrom_whileRetivalReceipt" Method="STP_CheckDuplicateCartonFolderFrom_whileRetivalReceipt">
+    <Parameter Name="ReceivedCartonNo" Parameter="receivedCartonNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReceivedFolderNo" Parameter="receivedFolderNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReceivedFormNo" Parameter="receivedFormNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="Duplicateflag" Parameter="duplicateflag" Type="System.Byte" DbType="TinyInt" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_WarehouseRetrivalByCAFBarcode" Method="STP_WarehouseRetrivalByCAFBarcode">
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="STP_WarehouseRetrivalByCAFBarcodeResult">
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHFolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="RetrievedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="IsRetrieved" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_WarehouseRetrivalByMobile" Method="STP_WarehouseRetrivalByMobile">
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_WarehouseRetrivalByMobileResult">
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHFolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="RetrievedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="IsRetrieved" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_InsertRetrieval" Method="STP_InsertRetrieval">
+    <Parameter Name="WarehouseID" Parameter="warehouseID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="FolderNo" Parameter="folderNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="FormNo" Parameter="formNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="CustomerName" Parameter="customerName" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="GivenTo" Parameter="givenTo" Type="System.String" DbType="VarChar(100)" />
+    <Parameter Name="ReasonForRetrival" Parameter="reasonForRetrival" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="CreatedBy" Parameter="createdBy" Type="System.Int64" DbType="BigInt" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_UpdateRetrievalReceipt" Method="STP_UpdateRetrievalReceipt">
+    <Parameter Name="RetrivedID" Parameter="retrivedID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="WarehouseID" Parameter="warehouseID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReceivedCartonNo" Parameter="receivedCartonNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReceivedFolderNo" Parameter="receivedFolderNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReceivedFormNo" Parameter="receivedFormNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReceivedBy" Parameter="receivedBy" Type="System.Int64" DbType="BigInt" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_Reports_RetrievalReport" Method="STP_Reports_RetrievalReport">
+    <Parameter Name="FromDate" Parameter="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ToDate" Parameter="toDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="STP_Reports_RetrievalReportResult">
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="NewCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="NewFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="NewFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RetrievalDoneBy" Type="System.String" DbType="VarChar(101)" CanBeNull="true" />
+      <Column Name="RetrievalDoneDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="RetrievalReceiptDoneBy" Type="System.String" DbType="VarChar(101)" CanBeNull="true" />
+      <Column Name="RetrievalReceiptDoneDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Reports_RetrievalReceiptPendingReport" Method="STP_Reports_RetrievalReceiptPendingReport">
+    <Parameter Name="FromDate" Parameter="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ToDate" Parameter="toDate" Type="System.DateTime" DbType="DateTime" />
+    <ElementType Name="STP_Reports_RetrievalReceiptPendingReportResult">
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="NewCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="NewFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="NewFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="RetrievalDoneBy" Type="System.String" DbType="VarChar(101)" CanBeNull="true" />
+      <Column Name="RetrievalDoneDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="RetrievalReceiptDoneBy" Type="System.String" DbType="VarChar(101)" CanBeNull="true" />
+      <Column Name="RetrievalReceiptDoneDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_WarehouseRetrivalByCAFBarcodeMobileNo" Method="STP_WarehouseRetrivalByCAFBarcodeMobileNo">
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_WarehouseRetrivalByCAFBarcodeMobileNoResult">
+      <Column Name="WarehouseID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHFolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="RetrievedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="IsRetrieved" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Inward_GetInwardRecordCountOnCartonNo" Method="STP_Inward_GetInwardRecordCountOnCartonNo">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="AgencyId" Parameter="agencyId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WHName" Parameter="wHName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="BoxCategory" Parameter="boxCategory" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
+    <Parameter Name="RetunStatus" Parameter="retunStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="InwardRecordCount" Parameter="inwardRecordCount" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_Inward_UpdateInwardFlag" Method="STP_Inward_UpdateInwardFlag">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="AgencyId" Parameter="agencyId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WHName" Parameter="wHName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="InwardDoneBy" Parameter="inwardDoneBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="BoxCategory" Parameter="boxCategory" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
+    <Parameter Name="RetunStatus" Parameter="retunStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_Segregation_UpdateSegregationFlag" Method="STP_Segregation_UpdateSegregationFlag">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="AgencyId" Parameter="agencyId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WHName" Parameter="wHName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="BoxCategory" Parameter="boxCategory" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="Barcode" Parameter="barcode" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="SegregationDoneBy" Parameter="segregationDoneBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
+    <Parameter Name="RetunStatus" Parameter="retunStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_Segregation_GetSegregationRecordCountOnCartonNoOrBarcode" Method="STP_Segregation_GetSegregationRecordCountOnCartonNoOrBarcode">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="AgencyId" Parameter="agencyId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WHName" Parameter="wHName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="BoxCategory" Parameter="boxCategory" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="Barcode" Parameter="barcode" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
+    <Parameter Name="RetunStatus" Parameter="retunStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <ElementType Name="STP_Segregation_GetSegregationRecordCountOnCartonNoOrBarcodeResult">
+      <Column Name="SegregationRecordCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_BarcodePrinting_GetPrintOutDetailsOnCartonAgency" Method="STP_BarcodePrinting_GetPrintOutDetailsOnCartonAgency">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="AgencyId" Parameter="agencyId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WHName" Parameter="wHName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="BoxCategory" Parameter="boxCategory" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="PrintBy" Parameter="printBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
+    <Parameter Name="RetunStatus" Parameter="retunStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <ElementType Name="STP_BarcodePrinting_GetPrintOutDetailsOnCartonAgencyResult">
+      <Column Name="InwardID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="MobileNoBarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BoxCat" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PrintedBarcode" Type="System.String" DbType="VarChar(102)" CanBeNull="true" />
+      <Column Name="PrintFlag" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_BarcodePrinting_UpdatePrintingFlag" Method="STP_BarcodePrinting_UpdatePrintingFlag">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="AgencyId" Parameter="agencyId" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WHName" Parameter="wHName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="BoxCategory" Parameter="boxCategory" Type="System.String" DbType="VarChar(30)" />
+    <Parameter Name="PrintBy" Parameter="printBy" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(100)" Direction="InOut" />
+    <Parameter Name="RetunStatus" Parameter="retunStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.STP_GetChurnDumpDetails" Method="STP_GetChurnDumpDetails">
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_GetChurnDumpDetailsResult">
+      <Column Name="ChurnDumpID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AgencyName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFType" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BoxCat" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="OldDocID" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="InwardDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="WHDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CaceptDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ACTDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="DOD" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="IsWarehouseDone" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="IsInwardDone" Type="System.String" DbType="VarChar(14) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Receipt_GetDumpDetailsOnCafBarcode" Method="STP_Receipt_GetDumpDetailsOnCafBarcode">
+    <Parameter Name="CafBarcode" Parameter="cafBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="FolderNo" Parameter="folderNo" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="FormNo" Parameter="formNo" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="ReturnStatus" Parameter="returnStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(200)" Direction="InOut" />
+    <ElementType Name="STP_Receipt_GetDumpDetailsOnCafBarcodeResult">
+      <Column Name="InwardID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AgencyID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="DisplayLabel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Receipt_GetDumpDetailsOnMobileNo" Method="STP_Receipt_GetDumpDetailsOnMobileNo">
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_Receipt_GetDumpDetailsOnMobileNoResult">
+      <Column Name="InwardID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AgencyID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="AgencyName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="DisplayLabel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BoxCat" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IsWarehouseDone" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Receipt_GetMultipleDumpDetailsOnCafBarcode" Method="STP_Receipt_GetMultipleDumpDetailsOnCafBarcode">
+    <Parameter Name="CafBarcode" Parameter="cafBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="FolderNo" Parameter="folderNo" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="FormNo" Parameter="formNo" Type="System.Int64" DbType="BigInt" Direction="InOut" />
+    <Parameter Name="ReturnStatus" Parameter="returnStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <Parameter Name="ReturnMessage" Parameter="returnMessage" Type="System.String" DbType="VarChar(200)" Direction="InOut" />
+    <ElementType Name="STP_Receipt_GetMultipleDumpDetailsOnCafBarcodeResult">
+      <Column Name="InwardID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="AgencyID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CartonNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="DisplayLabel" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="AgencyName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BoxCat" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="IsWarehouseDone" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsSegregationDone" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_ManualReceipt_GetActiveCartonLisTOnUserId" Method="STP_ManualReceipt_GetActiveCartonLisTOnUserId">
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_ManualReceipt_GetActiveCartonLisTOnUserIdResult">
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_ManaulReceipt_GetCarton" Method="STP_ManaulReceipt_GetCarton">
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_ManaulReceipt_GetCartonResult">
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_ManualReceipt_GetMultipleDumpDetailsOnCafBarcode" Method="STP_ManualReceipt_GetMultipleDumpDetailsOnCafBarcode">
+    <Parameter Name="CafBarcode" Parameter="cafBarcode" Type="System.String" DbType="VarChar(20)" />
+    <ElementType Name="STP_ManualReceipt_GetMultipleDumpDetailsOnCafBarcodeResult">
+      <Column Name="ChurnDumpID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="BoxCat" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_ManualReceipt_GetMultipleDumpDetailsOnMobileNo" Method="STP_ManualReceipt_GetMultipleDumpDetailsOnMobileNo">
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_ManualReceipt_GetMultipleDumpDetailsOnMobileNoResult">
+      <Column Name="ChurnDumpID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="WHName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="BoxCat" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="CAFStatusID" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_ManualReceipt_GetMaxActiveFolderFormNoOnCartonNo" Method="STP_ManualReceipt_GetMaxActiveFolderFormNoOnCartonNo">
+    <Parameter Name="CartonNo" Parameter="cartonNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_ManualReceipt_GetMaxActiveFolderFormNoOnCartonNoResult">
+      <Column Name="ReceiptBoxID" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="ReceiptDoneCount" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_ManualReceipt_GetUserwiseDailyProductivityCount" Method="STP_ManualReceipt_GetUserwiseDailyProductivityCount">
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_ManualReceipt_GetUserwiseDailyProductivityCountResult">
+      <Column Name="ProductivityCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Insert_WarehouseManualReceipt" Method="STP_Insert_WarehouseManualReceipt">
+    <Parameter Name="CAFStatusID" Parameter="cAFStatusID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="WHCartonNo" Parameter="wHCartonNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="WHFolderNo" Parameter="wHFolderNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="WHFormNo" Parameter="wHFormNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="CustomerName" Parameter="customerName" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="WHName" Parameter="wHName" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="BoxCat" Parameter="boxCat" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="DumpFolderNo" Parameter="dumpFolderNo" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="CAFStatus" Parameter="cAFStatus" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="CreatedBy" Parameter="createdBy" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Message" Parameter="message" Type="System.String" DbType="VarChar(150)" Direction="InOut" />
+    <Parameter Name="ReturnStatus" Parameter="returnStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <ElementType Name="STP_Insert_WarehouseManualReceiptResult">
+      <Column Name="" Member="Column1" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_GetManualWarehouseDetails" Method="STP_GetManualWarehouseDetails">
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_GetManualWarehouseDetailsResult">
+      <Column Name="AgencyName" Type="System.String" DbType="VarChar(1) NOT NULL" CanBeNull="false" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="UserName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Reports_WarehouseManualReport" Method="STP_Reports_WarehouseManualReport">
+    <Parameter Name="FromDate" Parameter="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ToDate" Parameter="toDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="CAFStatusID" Parameter="cAFStatusID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_Reports_WarehouseManualReportResult">
+      <Column Name="NewCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="NewFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="NewFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="WarehouseReceiptDoneBy" Type="System.String" DbType="VarChar(101)" CanBeNull="true" />
+      <Column Name="WarehouseReceiptDoneDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Insert_WarehouseReceipt" Method="STP_Insert_WarehouseReceipt">
+    <Parameter Name="AgencyID" Parameter="agencyID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="CAFStatusID" Parameter="cAFStatusID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="CustomerName" Parameter="customerName" Type="System.String" DbType="VarChar(200)" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="InwardID" Parameter="inwardID" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="WHCartonNo" Parameter="wHCartonNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="CAFBarcodeEntryStatus" Parameter="cAFBarcodeEntryStatus" Type="System.String" DbType="VarChar(10)" />
+    <Parameter Name="Status" Parameter="status" Type="System.Int32" DbType="Int" />
+    <Parameter Name="RejectReasons" Parameter="rejectReasons" Type="System.String" DbType="VarChar(300)" />
+    <Parameter Name="Message" Parameter="message" Type="System.String" DbType="VarChar(150)" Direction="InOut" />
+    <Parameter Name="ReturnStatus" Parameter="returnStatus" Type="System.Int32" DbType="Int" Direction="InOut" />
+    <ElementType Name="STP_Insert_WarehouseReceiptResult">
+      <Column Name="" Member="Column1" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Receipt_GetWarehouseCarton" Method="STP_Receipt_GetWarehouseCarton">
+    <Parameter Name="CafBarcode" Parameter="cafBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_Receipt_GetWarehouseCartonResult">
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Reports_WarehouseReport" Method="STP_Reports_WarehouseReport">
+    <Parameter Name="FromDate" Parameter="fromDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="ToDate" Parameter="toDate" Type="System.DateTime" DbType="DateTime" />
+    <Parameter Name="CAFStatusID" Parameter="cAFStatusID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_Reports_WarehouseReportResult">
+      <Column Name="Agency" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="NewCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="NewFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="NewFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="WarehouseReceiptDoneBy" Type="System.String" DbType="VarChar(101)" CanBeNull="true" />
+      <Column Name="WarehouseReceiptDoneDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="AuditStatus" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="RejectRemark" Type="System.String" DbType="VarChar(300)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_Receipt_GetWarehouseCarton_Active" Method="STP_Receipt_GetWarehouseCarton_Active">
+    <Parameter Name="CafBarcode" Parameter="cafBarcode" Type="System.String" DbType="VarChar(20)" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <Parameter Name="UserID" Parameter="userID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="Audit_CAFStatusID" Parameter="audit_CAFStatusID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="STP_Receipt_GetWarehouseCarton_ActiveResult">
+      <Column Name="CartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="FormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.STP_GetWarehouseDetails" Method="STP_GetWarehouseDetails">
+    <Parameter Name="CAFBarcode" Parameter="cAFBarcode" Type="System.String" DbType="VarChar(50)" />
+    <Parameter Name="MobileNo" Parameter="mobileNo" Type="System.Int64" DbType="BigInt" />
+    <ElementType Name="STP_GetWarehouseDetailsResult">
+      <Column Name="AgencyName" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CAFStatus" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
+      <Column Name="WHCartonNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFolderNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="WHFormNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="MobileNo" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="CAFBarcode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="CustomerName" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="UserName" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(13)" CanBeNull="true" />
+      <Column Name="RejectReason" Type="System.String" DbType="VarChar(300)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>

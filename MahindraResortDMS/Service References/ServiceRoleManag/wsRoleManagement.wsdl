@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="HelloWorld">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWorldResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWorldResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllMenu">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="RoleId" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllMenuResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllMenuResult" type="tns:ArrayOfSTP_MenuRoleRelationResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTP_MenuRoleRelationResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STP_MenuRoleRelationResult" nillable="true" type="tns:STP_MenuRoleRelationResult" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STP_MenuRoleRelationResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="MenuID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="MenuName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="RoleId" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="SerialID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAllRoles">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllRolesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllRolesResult" type="tns:ArrayOfTblRoleMaster" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblRoleMaster">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblRoleMaster" nillable="true" type="tns:tblRoleMaster" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblRoleMaster">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="RoleID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="RoleName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AssignControlToRole">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="RoleId" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="MenuId" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="Active" type="s:boolean" />
+            <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="flag" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AssignControlToRoleResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetControlPermission">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="RoleID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetControlPermissionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetControlPermissionResult" type="tns:ArrayOfSTP_CheckControlPermissionResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTP_CheckControlPermissionResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STP_CheckControlPermissionResult" nillable="true" type="tns:STP_CheckControlPermissionResult" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STP_CheckControlPermissionResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="MenuID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="MenuName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ControlName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MainMenuID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="getAllMainMenu">
+        <s:complexType />
+      </s:element>
+      <s:element name="getAllMainMenuResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getAllMainMenuResult" type="tns:ArrayOfTblMainMenuMaster" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblMainMenuMaster">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblMainMenuMaster" nillable="true" type="tns:tblMainMenuMaster" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblMainMenuMaster">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="MenuID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="MenuName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ControlName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWorldSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWorld" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWorldResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllMenuSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllMenu" />
+  </wsdl:message>
+  <wsdl:message name="GetAllMenuSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllMenuResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRolesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllRoles" />
+  </wsdl:message>
+  <wsdl:message name="GetAllRolesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllRolesResponse" />
+  </wsdl:message>
+  <wsdl:message name="AssignControlToRoleSoapIn">
+    <wsdl:part name="parameters" element="tns:AssignControlToRole" />
+  </wsdl:message>
+  <wsdl:message name="AssignControlToRoleSoapOut">
+    <wsdl:part name="parameters" element="tns:AssignControlToRoleResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetControlPermissionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetControlPermission" />
+  </wsdl:message>
+  <wsdl:message name="GetControlPermissionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetControlPermissionResponse" />
+  </wsdl:message>
+  <wsdl:message name="getAllMainMenuSoapIn">
+    <wsdl:part name="parameters" element="tns:getAllMainMenu" />
+  </wsdl:message>
+  <wsdl:message name="getAllMainMenuSoapOut">
+    <wsdl:part name="parameters" element="tns:getAllMainMenuResponse" />
+  </wsdl:message>
+  <wsdl:portType name="wsRoleManagementSoap">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldSoapIn" />
+      <wsdl:output message="tns:HelloWorldSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllMenu">
+      <wsdl:input message="tns:GetAllMenuSoapIn" />
+      <wsdl:output message="tns:GetAllMenuSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRoles">
+      <wsdl:input message="tns:GetAllRolesSoapIn" />
+      <wsdl:output message="tns:GetAllRolesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AssignControlToRole">
+      <wsdl:input message="tns:AssignControlToRoleSoapIn" />
+      <wsdl:output message="tns:AssignControlToRoleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetControlPermission">
+      <wsdl:input message="tns:GetControlPermissionSoapIn" />
+      <wsdl:output message="tns:GetControlPermissionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getAllMainMenu">
+      <wsdl:input message="tns:getAllMainMenuSoapIn" />
+      <wsdl:output message="tns:getAllMainMenuSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsRoleManagementSoap" type="tns:wsRoleManagementSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllMenu">
+      <soap:operation soapAction="http://tempuri.org/GetAllMenu" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRoles">
+      <soap:operation soapAction="http://tempuri.org/GetAllRoles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignControlToRole">
+      <soap:operation soapAction="http://tempuri.org/AssignControlToRole" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetControlPermission">
+      <soap:operation soapAction="http://tempuri.org/GetControlPermission" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllMainMenu">
+      <soap:operation soapAction="http://tempuri.org/getAllMainMenu" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsRoleManagementSoap12" type="tns:wsRoleManagementSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap12:operation soapAction="http://tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllMenu">
+      <soap12:operation soapAction="http://tempuri.org/GetAllMenu" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllRoles">
+      <soap12:operation soapAction="http://tempuri.org/GetAllRoles" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssignControlToRole">
+      <soap12:operation soapAction="http://tempuri.org/AssignControlToRole" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetControlPermission">
+      <soap12:operation soapAction="http://tempuri.org/GetControlPermission" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllMainMenu">
+      <soap12:operation soapAction="http://tempuri.org/getAllMainMenu" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsRoleManagement">
+    <wsdl:port name="wsRoleManagementSoap" binding="tns:wsRoleManagementSoap">
+      <soap:address location="http://localhost:52901/WebService/wsRoleManagement.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsRoleManagementSoap12" binding="tns:wsRoleManagementSoap12">
+      <soap12:address location="http://localhost:52901/WebService/wsRoleManagement.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

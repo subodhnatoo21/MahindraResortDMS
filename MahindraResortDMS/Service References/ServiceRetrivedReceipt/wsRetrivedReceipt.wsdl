@@ -1,0 +1,909 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="Get_RetrivedMobileCAF_Details">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="_Conditon" nillable="true" type="s:unsignedByte" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="Get_RetrivedMobileCAF_DetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Get_RetrivedMobileCAF_DetailsResult" type="tns:STP_Get_RetrivedMobileCAF_DetailsResult" />
+            <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="STP_Get_RetrivedMobileCAF_DetailsResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="RetrivedID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="GivenTo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="GivenDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReasonForRetrival" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="Received" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedCartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedFolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedFormNo" nillable="true" type="s:long" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAllopenBox">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllopenBoxResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllopenBoxResult" type="tns:ArrayOfV_RetrivedBox" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfV_RetrivedBox">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="V_RetrivedBox" nillable="true" type="tns:V_RetrivedBox" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="V_RetrivedBox">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="RetriviedBoxID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreatedBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Display" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckFolderIsOpen">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CartonNo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="FolderNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckFolderIsOpenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckFolderIsOpenResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateFolderNORecord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="obj" type="tns:tblRetrivedBox" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="tblRetrivedBox">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="RetriviedBoxID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreatedBy" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="BarcodeFlag" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateFolderNORecordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateFolderNORecordResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMaxFormNoAgainstFolderNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="folderno" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="cartonno" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMaxFormNoAgainstFolderNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetMaxFormNoAgainstFolderNoResult" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateReceodsInRetrivedAndReceipt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objSTP" type="tns:STP_Get_RetrivedMobileCAF_DetailsResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateReceodsInRetrivedAndReceiptResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateReceodsInRetrivedAndReceiptResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServerDate">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServerDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetServerDateResult" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMobileDetailsFromReceiptWithNotRetrived">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="_MobileNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMobileDetailsFromReceiptWithNotRetrivedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMobileDetailsFromReceiptWithNotRetrivedResult" type="tns:ArrayOfSTP_WarehouseRetrivalByMobileResult" />
+            <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTP_WarehouseRetrivalByMobileResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STP_WarehouseRetrivalByMobileResult" nillable="true" type="tns:STP_WarehouseRetrivalByMobileResult" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STP_WarehouseRetrivalByMobileResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHCartonNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHFolderNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHFormNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="RetrievedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsRetrieved" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="CAFStatusID" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFStatus" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCAFBarcodeDetailsFromReceiptWithNotRetrived">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="_CAFBarcode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCAFBarcodeDetailsFromReceiptWithNotRetrivedResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCAFBarcodeDetailsFromReceiptWithNotRetrivedResult" type="tns:ArrayOfSTP_WarehouseRetrivalByCAFBarcodeResult" />
+            <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTP_WarehouseRetrivalByCAFBarcodeResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STP_WarehouseRetrivalByCAFBarcodeResult" nillable="true" type="tns:STP_WarehouseRetrivalByCAFBarcodeResult" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STP_WarehouseRetrivalByCAFBarcodeResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHCartonNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHFolderNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WHFormNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="RetrievedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsRetrieved" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="CAFStatusID" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFStatus" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertRetrieval">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listDataBo" type="tns:ArrayOfTblRetrived" />
+            <s:element minOccurs="1" maxOccurs="1" name="userid" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblRetrived">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblRetrived" nillable="true" type="tns:tblRetrived" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblRetrived">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="RetrivedID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WarehouseID" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomerName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="GivenTo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="GivenDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReasonForRetrival" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Received" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedCartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedFolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedFormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertRetrievalResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertRetrievalResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMAxCartonNo">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetMAxCartonNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetMAxCartonNoResult" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckCartonAlreadyExist">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="_CartonNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckCartonAlreadyExistResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckCartonAlreadyExistResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertBoxNORecord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="obj" type="tns:ArrayOfTblRetrivedBox" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblRetrivedBox">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblRetrivedBox" nillable="true" type="tns:tblRetrivedBox" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertBoxNORecordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertBoxNORecordResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllCartonsDetails">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllCartonsDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllCartonsDetailsResult" type="tns:ArrayOfTblRetrivedBox" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFolderNo">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetFolderNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFolderNoResult" type="tns:tblRetrivedCartonMaster" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="tblRetrivedCartonMaster">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="NoOfFolders" nillable="true" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAllLockFolder">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllLockFolderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllLockFolderResult" type="tns:ArrayOfTblRetrivedBox" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateLockFolder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="WhRetrivedBoxID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateLockFolderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateLockFolderResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="bulkExcelupload">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="listDataBo" type="tns:ArrayOfTblRetrived" />
+            <s:element minOccurs="1" maxOccurs="1" name="userid" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="bulkExceluploadResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="bulkExceluploadResult" type="tns:ArrayOfV_WarehouseRetrivalBulkUpload" />
+            <s:element minOccurs="0" maxOccurs="1" name="message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfV_WarehouseRetrivalBulkUpload">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="V_WarehouseRetrivalBulkUpload" nillable="true" type="tns:V_WarehouseRetrivalBulkUpload" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="V_WarehouseRetrivalBulkUpload">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CAFBarcode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="Get_RetrivedMobileCAF_DetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:Get_RetrivedMobileCAF_Details" />
+  </wsdl:message>
+  <wsdl:message name="Get_RetrivedMobileCAF_DetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:Get_RetrivedMobileCAF_DetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllopenBoxSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllopenBox" />
+  </wsdl:message>
+  <wsdl:message name="GetAllopenBoxSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllopenBoxResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckFolderIsOpenSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckFolderIsOpen" />
+  </wsdl:message>
+  <wsdl:message name="CheckFolderIsOpenSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckFolderIsOpenResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateFolderNORecordSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateFolderNORecord" />
+  </wsdl:message>
+  <wsdl:message name="UpdateFolderNORecordSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateFolderNORecordResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxFormNoAgainstFolderNoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMaxFormNoAgainstFolderNo" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxFormNoAgainstFolderNoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMaxFormNoAgainstFolderNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateReceodsInRetrivedAndReceiptSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateReceodsInRetrivedAndReceipt" />
+  </wsdl:message>
+  <wsdl:message name="UpdateReceodsInRetrivedAndReceiptSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateReceodsInRetrivedAndReceiptResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerDate" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMobileDetailsFromReceiptWithNotRetrivedSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMobileDetailsFromReceiptWithNotRetrived" />
+  </wsdl:message>
+  <wsdl:message name="GetMobileDetailsFromReceiptWithNotRetrivedSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMobileDetailsFromReceiptWithNotRetrivedResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCAFBarcodeDetailsFromReceiptWithNotRetrivedSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCAFBarcodeDetailsFromReceiptWithNotRetrived" />
+  </wsdl:message>
+  <wsdl:message name="GetCAFBarcodeDetailsFromReceiptWithNotRetrivedSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCAFBarcodeDetailsFromReceiptWithNotRetrivedResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertRetrievalSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertRetrieval" />
+  </wsdl:message>
+  <wsdl:message name="InsertRetrievalSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertRetrievalResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMAxCartonNoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMAxCartonNo" />
+  </wsdl:message>
+  <wsdl:message name="GetMAxCartonNoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMAxCartonNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckCartonAlreadyExistSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckCartonAlreadyExist" />
+  </wsdl:message>
+  <wsdl:message name="CheckCartonAlreadyExistSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckCartonAlreadyExistResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertBoxNORecordSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertBoxNORecord" />
+  </wsdl:message>
+  <wsdl:message name="InsertBoxNORecordSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertBoxNORecordResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllCartonsDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllCartonsDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetAllCartonsDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllCartonsDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFolderNoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFolderNo" />
+  </wsdl:message>
+  <wsdl:message name="GetFolderNoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFolderNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllLockFolderSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllLockFolder" />
+  </wsdl:message>
+  <wsdl:message name="GetAllLockFolderSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllLockFolderResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateLockFolderSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateLockFolder" />
+  </wsdl:message>
+  <wsdl:message name="UpdateLockFolderSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateLockFolderResponse" />
+  </wsdl:message>
+  <wsdl:message name="bulkExceluploadSoapIn">
+    <wsdl:part name="parameters" element="tns:bulkExcelupload" />
+  </wsdl:message>
+  <wsdl:message name="bulkExceluploadSoapOut">
+    <wsdl:part name="parameters" element="tns:bulkExceluploadResponse" />
+  </wsdl:message>
+  <wsdl:portType name="wsRetrivedReceiptSoap">
+    <wsdl:operation name="Get_RetrivedMobileCAF_Details">
+      <wsdl:input message="tns:Get_RetrivedMobileCAF_DetailsSoapIn" />
+      <wsdl:output message="tns:Get_RetrivedMobileCAF_DetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllopenBox">
+      <wsdl:input message="tns:GetAllopenBoxSoapIn" />
+      <wsdl:output message="tns:GetAllopenBoxSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckFolderIsOpen">
+      <wsdl:input message="tns:CheckFolderIsOpenSoapIn" />
+      <wsdl:output message="tns:CheckFolderIsOpenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateFolderNORecord">
+      <wsdl:input message="tns:UpdateFolderNORecordSoapIn" />
+      <wsdl:output message="tns:UpdateFolderNORecordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxFormNoAgainstFolderNo">
+      <wsdl:input message="tns:GetMaxFormNoAgainstFolderNoSoapIn" />
+      <wsdl:output message="tns:GetMaxFormNoAgainstFolderNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReceodsInRetrivedAndReceipt">
+      <wsdl:input message="tns:UpdateReceodsInRetrivedAndReceiptSoapIn" />
+      <wsdl:output message="tns:UpdateReceodsInRetrivedAndReceiptSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDate">
+      <wsdl:input message="tns:GetServerDateSoapIn" />
+      <wsdl:output message="tns:GetServerDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileDetailsFromReceiptWithNotRetrived">
+      <wsdl:input message="tns:GetMobileDetailsFromReceiptWithNotRetrivedSoapIn" />
+      <wsdl:output message="tns:GetMobileDetailsFromReceiptWithNotRetrivedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCAFBarcodeDetailsFromReceiptWithNotRetrived">
+      <wsdl:input message="tns:GetCAFBarcodeDetailsFromReceiptWithNotRetrivedSoapIn" />
+      <wsdl:output message="tns:GetCAFBarcodeDetailsFromReceiptWithNotRetrivedSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertRetrieval">
+      <wsdl:input message="tns:InsertRetrievalSoapIn" />
+      <wsdl:output message="tns:InsertRetrievalSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMAxCartonNo">
+      <wsdl:input message="tns:GetMAxCartonNoSoapIn" />
+      <wsdl:output message="tns:GetMAxCartonNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckCartonAlreadyExist">
+      <wsdl:input message="tns:CheckCartonAlreadyExistSoapIn" />
+      <wsdl:output message="tns:CheckCartonAlreadyExistSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertBoxNORecord">
+      <wsdl:input message="tns:InsertBoxNORecordSoapIn" />
+      <wsdl:output message="tns:InsertBoxNORecordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllCartonsDetails">
+      <wsdl:input message="tns:GetAllCartonsDetailsSoapIn" />
+      <wsdl:output message="tns:GetAllCartonsDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFolderNo">
+      <wsdl:input message="tns:GetFolderNoSoapIn" />
+      <wsdl:output message="tns:GetFolderNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllLockFolder">
+      <wsdl:input message="tns:GetAllLockFolderSoapIn" />
+      <wsdl:output message="tns:GetAllLockFolderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateLockFolder">
+      <wsdl:input message="tns:UpdateLockFolderSoapIn" />
+      <wsdl:output message="tns:UpdateLockFolderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="bulkExcelupload">
+      <wsdl:input message="tns:bulkExceluploadSoapIn" />
+      <wsdl:output message="tns:bulkExceluploadSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsRetrivedReceiptSoap" type="tns:wsRetrivedReceiptSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Get_RetrivedMobileCAF_Details">
+      <soap:operation soapAction="http://tempuri.org/Get_RetrivedMobileCAF_Details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllopenBox">
+      <soap:operation soapAction="http://tempuri.org/GetAllopenBox" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckFolderIsOpen">
+      <soap:operation soapAction="http://tempuri.org/CheckFolderIsOpen" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateFolderNORecord">
+      <soap:operation soapAction="http://tempuri.org/UpdateFolderNORecord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxFormNoAgainstFolderNo">
+      <soap:operation soapAction="http://tempuri.org/GetMaxFormNoAgainstFolderNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReceodsInRetrivedAndReceipt">
+      <soap:operation soapAction="http://tempuri.org/UpdateReceodsInRetrivedAndReceipt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDate">
+      <soap:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileDetailsFromReceiptWithNotRetrived">
+      <soap:operation soapAction="http://tempuri.org/GetMobileDetailsFromReceiptWithNotRetrived" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCAFBarcodeDetailsFromReceiptWithNotRetrived">
+      <soap:operation soapAction="http://tempuri.org/GetCAFBarcodeDetailsFromReceiptWithNotRetrived" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertRetrieval">
+      <soap:operation soapAction="http://tempuri.org/InsertRetrieval" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMAxCartonNo">
+      <soap:operation soapAction="http://tempuri.org/GetMAxCartonNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckCartonAlreadyExist">
+      <soap:operation soapAction="http://tempuri.org/CheckCartonAlreadyExist" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertBoxNORecord">
+      <soap:operation soapAction="http://tempuri.org/InsertBoxNORecord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllCartonsDetails">
+      <soap:operation soapAction="http://tempuri.org/GetAllCartonsDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFolderNo">
+      <soap:operation soapAction="http://tempuri.org/GetFolderNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllLockFolder">
+      <soap:operation soapAction="http://tempuri.org/GetAllLockFolder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateLockFolder">
+      <soap:operation soapAction="http://tempuri.org/UpdateLockFolder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="bulkExcelupload">
+      <soap:operation soapAction="http://tempuri.org/bulkExcelupload" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsRetrivedReceiptSoap12" type="tns:wsRetrivedReceiptSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Get_RetrivedMobileCAF_Details">
+      <soap12:operation soapAction="http://tempuri.org/Get_RetrivedMobileCAF_Details" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllopenBox">
+      <soap12:operation soapAction="http://tempuri.org/GetAllopenBox" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckFolderIsOpen">
+      <soap12:operation soapAction="http://tempuri.org/CheckFolderIsOpen" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateFolderNORecord">
+      <soap12:operation soapAction="http://tempuri.org/UpdateFolderNORecord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxFormNoAgainstFolderNo">
+      <soap12:operation soapAction="http://tempuri.org/GetMaxFormNoAgainstFolderNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReceodsInRetrivedAndReceipt">
+      <soap12:operation soapAction="http://tempuri.org/UpdateReceodsInRetrivedAndReceipt" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDate">
+      <soap12:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileDetailsFromReceiptWithNotRetrived">
+      <soap12:operation soapAction="http://tempuri.org/GetMobileDetailsFromReceiptWithNotRetrived" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCAFBarcodeDetailsFromReceiptWithNotRetrived">
+      <soap12:operation soapAction="http://tempuri.org/GetCAFBarcodeDetailsFromReceiptWithNotRetrived" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertRetrieval">
+      <soap12:operation soapAction="http://tempuri.org/InsertRetrieval" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMAxCartonNo">
+      <soap12:operation soapAction="http://tempuri.org/GetMAxCartonNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckCartonAlreadyExist">
+      <soap12:operation soapAction="http://tempuri.org/CheckCartonAlreadyExist" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertBoxNORecord">
+      <soap12:operation soapAction="http://tempuri.org/InsertBoxNORecord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllCartonsDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetAllCartonsDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFolderNo">
+      <soap12:operation soapAction="http://tempuri.org/GetFolderNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllLockFolder">
+      <soap12:operation soapAction="http://tempuri.org/GetAllLockFolder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateLockFolder">
+      <soap12:operation soapAction="http://tempuri.org/UpdateLockFolder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="bulkExcelupload">
+      <soap12:operation soapAction="http://tempuri.org/bulkExcelupload" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsRetrivedReceipt">
+    <wsdl:port name="wsRetrivedReceiptSoap" binding="tns:wsRetrivedReceiptSoap">
+      <soap:address location="http://localhost:52901/WebService/wsRetrivedReceipt.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsRetrivedReceiptSoap12" binding="tns:wsRetrivedReceiptSoap12">
+      <soap12:address location="http://localhost:52901/WebService/wsRetrivedReceipt.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

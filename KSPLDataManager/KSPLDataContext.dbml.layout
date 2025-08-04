@@ -1,0 +1,234 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="KSPL">
+  <DataContextMoniker Name="/KSPLDataContext" />
+  <nestedChildShapes>
+    <classShape Id="006d0fba-6751-4f4b-8279-d94b8ae50d94" isExpanded="false" absoluteBounds="0.625, 0.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblConfiguration" />
+      <nestedChildShapes>
+        <elementListCompartment Id="93a8e348-782f-429a-acbb-a8b8b86d27ab" absoluteBounds="0.64000000000000012, 0.96, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="32516bc1-88c2-420b-b1b8-9a9f57fc5ccf" isExpanded="false" absoluteBounds="2.875, 1.75, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblUser" />
+      <nestedChildShapes>
+        <elementListCompartment Id="829bf00d-8cf2-4dce-b498-ab6ea916eef4" absoluteBounds="2.8900000000000006, 2.21, 1.9700000000000002, 4.672322591145833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c75edad0-b9cc-4ff3-82ae-d6bf0d46ab2b" isExpanded="false" absoluteBounds="2.875, 1.125, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblUserRegionRelation" />
+      <nestedChildShapes>
+        <elementListCompartment Id="125a936b-b1bc-41b9-b3a2-a0385ccdf1c3" absoluteBounds="2.8899999999999997, 1.585, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="cba1b16d-5e35-41c2-91bf-050f2d466d6a" isExpanded="false" absoluteBounds="2.875, 0.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblSpokeMaster" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a645abc3-ea4f-4a8b-abaa-7071a506cd47" absoluteBounds="2.8899999999999997, 0.96, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c958a780-d637-4d2f-b215-7d5690b3d1a4" isExpanded="false" absoluteBounds="5.125, 1.125, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblRoleMaster" />
+      <nestedChildShapes>
+        <elementListCompartment Id="505b99ee-812d-4b45-8888-ee5b2a484c02" absoluteBounds="5.1400000000000006, 1.5850000000000009, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="83151918-f296-4f1f-8e79-34692b9d6b91" isExpanded="false" absoluteBounds="5.125, 0.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblRegionMaster" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1859a0f9-f1e0-43c0-bb7a-36bb96656345" absoluteBounds="5.1400000000000006, 0.96, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="389acd73-a145-4428-ad43-324bc2342e68" isExpanded="false" absoluteBounds="2.875, 6.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_GetCourierDetailsWL" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d119ff8d-775e-4fa0-97a1-cc4dbd276119" absoluteBounds="2.8900000000000006, 6.9600000000000009, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="fe1ed7dd-a4dc-473f-89b8-6f9f7969c6a5" isExpanded="false" absoluteBounds="0.625, 5.875, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_MobileNoDetailsByFolderFormNo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a85d7ba4-bf89-4329-9fd9-5f5d52c18d63" absoluteBounds="0.64000000000000012, 6.3350000000000009, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="387f4c2d-d879-4e5e-a081-14adeaa89006" isExpanded="false" absoluteBounds="7.625, 3.875, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblReceiptBox" />
+      <nestedChildShapes>
+        <elementListCompartment Id="399c7d26-0bee-4a9d-bc3a-804dc303178b" absoluteBounds="7.64, 4.335, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e8ed12b2-ab81-4dbc-910b-31ab432b08fc" isExpanded="false" absoluteBounds="0.625, 1.125, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblReceiptBoxPulp" />
+      <nestedChildShapes>
+        <elementListCompartment Id="0668d95c-886f-4792-8bbf-6c1a54f3fec2" absoluteBounds="0.63999999999999968, 1.585, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7929a15f-a898-431b-a83d-ce3f0d157a26" isExpanded="false" absoluteBounds="0.625, 1.75, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblCartonMaster" />
+      <nestedChildShapes>
+        <elementListCompartment Id="98b33c1b-2be9-427d-84d4-d1cb2a56b56e" absoluteBounds="0.63999999999999968, 2.21, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ae1353d6-fe32-4bfe-a1c7-66f25578cc70" isExpanded="false" absoluteBounds="2.875, 3.75, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_ReceiptBox" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f549048b-c1c4-442d-bc7f-377052e98e97" absoluteBounds="2.89, 4.21, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="493245bd-d2dc-4576-9830-c4766f4223a2" isExpanded="false" absoluteBounds="0.625, 2.375, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_ReceiptBoxPulp" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5bf64495-868c-47a5-b783-994bd60abb4a" absoluteBounds="0.64, 2.835, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="eb103b78-61ca-4161-97d2-cc5883b5b61e" isExpanded="false" absoluteBounds="2.875, 5.125, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblMainMenuMaster" />
+      <nestedChildShapes>
+        <elementListCompartment Id="11ac9fd9-b332-4149-b820-d852a31bd0ee" absoluteBounds="2.8899999999999997, 5.585, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9cb903b1-b3eb-472c-b79a-b0c83297331e" isExpanded="false" absoluteBounds="0.625, 4.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblMenuMaster" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7252805f-609f-4921-b6d6-6b7b43186de1" absoluteBounds="0.63999999999999968, 4.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="b09f9d28-b3dc-402b-9b22-8c949a9f172a" isExpanded="false" absoluteBounds="5.25, 5.125, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblMenuRoleRelation" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d215f5e2-c441-4221-b0ff-3e90adbd9c4f" absoluteBounds="5.265, 5.5850000000000009, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9cb93a17-1e84-458a-9a7e-2f425ab3357d" isExpanded="false" absoluteBounds="0.625, 5.125, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblActiveReceipt" />
+      <nestedChildShapes>
+        <elementListCompartment Id="031e9f5a-a8cc-4bb6-889d-92c21a588fe3" absoluteBounds="0.63999999999999968, 5.585, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="34ff7a8a-0ea7-4e7c-a844-91744d300978" isExpanded="false" absoluteBounds="2.875, 5.875, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblTobepulpReceipt" />
+      <nestedChildShapes>
+        <elementListCompartment Id="b727f074-e556-4ddf-bcf2-43a2bafaeeb4" absoluteBounds="2.8900000000000006, 6.335, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f4d0282a-23f3-4eb4-a450-b73ba608beec" isExpanded="false" absoluteBounds="5.25, 5.875, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblActivationDump" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d4d20d2d-a841-4903-8e43-6c38519306ce" absoluteBounds="5.265, 6.3350000000000009, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="94eacafd-6b99-477f-9018-bf54f10c163f" isExpanded="false" absoluteBounds="0.625, 3, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_WarehouseIndexingViewer" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8d492b93-8eea-466d-8652-1b04011f2405" absoluteBounds="0.64, 3.46, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0a1ce4bb-ff32-4e51-aa4b-edd6cb11fe8e" isExpanded="false" absoluteBounds="0.625, 3.75, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_WarehouseIndexingViewer1" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cfebec84-4ee2-4974-8073-a5510cff07cd" absoluteBounds="0.64, 4.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="74ef2df3-9090-4188-8d95-e58d966b00ee" isExpanded="false" absoluteBounds="2.875, 4.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_BoxPrint" />
+      <nestedChildShapes>
+        <elementListCompartment Id="83e52962-9615-4539-ac62-74599205b570" absoluteBounds="2.8899999999999997, 4.96, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c5e7c8a6-93a5-4c80-9377-0228d01fe207" isExpanded="false" absoluteBounds="5.25, 4.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_ActivationDumpViewer" />
+      <nestedChildShapes>
+        <elementListCompartment Id="7f7759ec-f16c-4a3c-8e8f-bc1eceb9b540" absoluteBounds="5.265, 4.96, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="f47ff53e-c1d3-41e2-8db4-ec0121c29fd1" isExpanded="false" absoluteBounds="2.875, 2.375, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_ReceiptReport" />
+      <nestedChildShapes>
+        <elementListCompartment Id="18544392-56f3-4640-bba4-8ac7c629441d" absoluteBounds="2.89, 2.835, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4d83352d-e141-40b8-8740-d296afa603cf" isExpanded="false" absoluteBounds="2.875, 7.25, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblAgencyMaster" />
+      <nestedChildShapes>
+        <elementListCompartment Id="8dec5b92-6e1e-4da7-ae67-b4e25dc8d1d5" absoluteBounds="2.89, 7.7100000000000009, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="66a4a0aa-b3af-4246-a93f-59dce3cc8543" isExpanded="false" absoluteBounds="0.625, 6.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblCartonConfiguration" />
+      <nestedChildShapes>
+        <elementListCompartment Id="02681ec9-01d6-498a-b00e-d332c24395e7" absoluteBounds="0.64, 6.9600000000000009, 1.9700000000000002, 2.1724039713541665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="9f94f7fb-4832-4f02-9aff-5e277bfc013f" isExpanded="false" absoluteBounds="5.25, 6.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_CartonConfiguration" />
+      <nestedChildShapes>
+        <elementListCompartment Id="25b88dca-f2d1-48e3-9de0-8b3eda0c55c7" absoluteBounds="5.265, 6.9600000000000009, 1.9700000000000002, 1.5954996744791665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="5d7bff23-3255-4352-a9ef-554f5a67b3b3" isExpanded="false" absoluteBounds="0.625, 7.25, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblWHType" />
+      <nestedChildShapes>
+        <elementListCompartment Id="17989e62-40b5-4db7-945c-2c79e11716da" absoluteBounds="0.63999999999999968, 7.7100000000000009, 1.9700000000000002, 1.0185953776041665" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="cff36c31-f70e-4b41-aa15-05502e94b66f" isExpanded="false" absoluteBounds="5.125, 1.75, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblCAFStatus" />
+      <nestedChildShapes>
+        <elementListCompartment Id="cf56a3ae-f8fd-4e8d-b000-a3a1f922c76c" absoluteBounds="5.14, 2.21, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0d2075e5-d216-4fc9-afa5-85119b2c39f2" isExpanded="false" absoluteBounds="7.375, 0.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblRetrivedCartonMaster" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1e330133-02ba-4eb4-8839-7ad310e95894" absoluteBounds="7.39, 0.96, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="6ac16895-cb23-429c-b6bc-723617dc6898" isExpanded="false" absoluteBounds="7.375, 1.75, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblRetrived" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f3ac893c-2b48-4ced-9032-e103ae001dc7" absoluteBounds="7.39, 2.21, 1.9700000000000002, 3.903116861979167" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="05c5e16a-df7d-4c29-b1f5-5ddf4661b4e9" isExpanded="false" absoluteBounds="5.25, 3.75, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblRetrivedBox" />
+      <nestedChildShapes>
+        <elementListCompartment Id="df2411c5-5dca-4663-aaf2-198e75fcc24c" absoluteBounds="5.2650000000000006, 4.21, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="4c472245-db6c-4339-ac6e-baaafe590c4a" isExpanded="false" absoluteBounds="5.125, 2.375, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_RetrivedBox" />
+      <nestedChildShapes>
+        <elementListCompartment Id="05a04bc5-517c-4e10-8aef-de9a5d180919" absoluteBounds="5.14, 2.835, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1142820a-f14a-4c36-bc9d-21bac921476c" isExpanded="false" absoluteBounds="7.375, 3.125, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/V_WarehouseRetrivalBulkUpload" />
+      <nestedChildShapes>
+        <elementListCompartment Id="830ccbc0-a7c9-4906-accf-6a037905271b" absoluteBounds="7.39, 3.585, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c983d29e-8b64-48ee-a25d-c66f9bc71610" isExpanded="false" absoluteBounds="5.25, 7.25, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblBoxCategory" />
+      <nestedChildShapes>
+        <elementListCompartment Id="44e20c24-d0eb-415e-b6c6-722ced828a05" absoluteBounds="5.2650000000000006, 7.7100000000000009, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="7f802e40-8992-4d66-9b45-e9320671c969" isExpanded="false" absoluteBounds="5.125, 3.125, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblWarehouseManualReceipt" />
+      <nestedChildShapes>
+        <elementListCompartment Id="eaf09a67-b7a5-43d9-8580-a79893e3fec9" absoluteBounds="5.14, 3.585, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="036a1380-80b3-4fe5-9463-4e988931603e" isExpanded="false" absoluteBounds="7.5, 2.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblWarehouseReceipt" />
+      <nestedChildShapes>
+        <elementListCompartment Id="c339c8e0-31df-426a-bf49-31dcdf48df98" absoluteBounds="7.515, 2.96, 1.9700000000000002, 4.672322591145833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3031587c-3b98-43d7-a9e7-9b84ac4b2528" isExpanded="false" absoluteBounds="7.5, 4.5, 2, 0.45">
+      <DataClassMoniker Name="/KSPLDataContext/tblRejectReason" />
+      <nestedChildShapes>
+        <elementListCompartment Id="135f1a7c-0fcc-4315-8b74-5bc9871d39b1" absoluteBounds="7.5150000000000006, 4.96, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

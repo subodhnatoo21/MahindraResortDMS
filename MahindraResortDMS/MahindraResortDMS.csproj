@@ -1,0 +1,1186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{67417535-95BF-4115-BBDB-4899E97D698C}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MahindraResortDMS.UI</RootNamespace>
+    <AssemblyName>MahindraResortDMS</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <PublishUrl>D:\desk &amp; doc\desk\AirtelMHChurn-Live\cl\static\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>true</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <InstallUrl>http://192.168.1.154/AirtelMHWarehouseChurnClickOnce/</InstallUrl>
+    <UpdateUrl>http://192.168.1.154/AirtelMHWarehouseChurnClickOnce/</UpdateUrl>
+    <ProductName>Airtel MH Warehouse Churn</ProductName>
+    <PublisherName>kairee Systems</PublisherName>
+    <MinimumRequiredVersion>1.0.0.1</MinimumRequiredVersion>
+    <CreateWebPageOnPublish>true</CreateWebPageOnPublish>
+    <WebPage>publish.htm</WebPage>
+    <ApplicationRevision>2</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <CreateDesktopShortcut>true</CreateDesktopShortcut>
+    <PublishWizardCompleted>true</PublishWizardCompleted>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestCertificateThumbprint>F1AD59CB64F3B4BDE2276C7DF8029AEB984428BC</ManifestCertificateThumbprint>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ManifestKeyFile>Idea_MH_Churn_TemporaryKey.pfx</ManifestKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <GenerateManifests>true</GenerateManifests>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignManifests>false</SignManifests>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>ZingworksLLP.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="KaireeSystemsNumberTextBox, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>DLL\KaireeSystemsNumberTextBox.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>C:\Program Files (x86)\Microsoft Visual Studio 10.0\ReportViewer\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WinForms, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files (x86)\Microsoft Visual Studio 14.0\ReportViewer\Microsoft.ReportViewer.WinForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\2of5.cs" />
+    <Compile Include="Classes\Global.cs" />
+    <Compile Include="Controls\dsBoxPrint.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsBoxPrint.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\dsInwardBarcodePrint.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsInwardBarcodePrint.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\FrmMessagebox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\FrmMessagebox.designer.cs">
+      <DependentUpon>FrmMessagebox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\frmMultipleMobileDetails_Wh.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\frmMultipleMobileDetails_Wh.designer.cs">
+      <DependentUpon>frmMultipleMobileDetails_Wh.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\frmRetrivedGenerateBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Controls\frmRetrivedGenerateBox.designer.cs">
+      <DependentUpon>frmRetrivedGenerateBox.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucBoxPrint.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucBoxPrint.designer.cs">
+      <DependentUpon>ucBoxPrint.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucGenerateWarehouseRetrivedCarton.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucGenerateWarehouseRetrivedCarton.designer.cs">
+      <DependentUpon>ucGenerateWarehouseRetrivedCarton.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucInwardBarcodePrinting.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucInwardBarcodePrinting.designer.cs">
+      <DependentUpon>ucInwardBarcodePrinting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucMissingReceipt.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucMissingReceipt.Designer.cs">
+      <DependentUpon>ucMissingReceipt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucCartonReassignment.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucCartonReassignment.Designer.cs">
+      <DependentUpon>ucCartonReassignment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucManualReceipt.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucManualReceipt.Designer.cs">
+      <DependentUpon>ucManualReceipt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucRetrivalUpload.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucRetrivalUpload.designer.cs">
+      <DependentUpon>ucRetrivalUpload.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucRetrivedReceipt.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucRetrivedReceipt.designer.cs">
+      <DependentUpon>ucRetrivedReceipt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucSegregation.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucSegregation.Designer.cs">
+      <DependentUpon>ucSegregation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucReceipt.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucReceipt.Designer.cs">
+      <DependentUpon>ucReceipt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucCartonConfiguration.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucCartonConfiguration.Designer.cs">
+      <DependentUpon>ucCartonConfiguration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucInward.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucInward.Designer.cs">
+      <DependentUpon>ucInward.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucRoleManagement.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucRoleManagement.designer.cs">
+      <DependentUpon>ucRoleManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucAgencyMaster.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucAgencyMaster.Designer.cs">
+      <DependentUpon>ucAgencyMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucLoginManager.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucLoginManager.designer.cs">
+      <DependentUpon>ucLoginManager.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucReceiptViewer.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucReceiptViewer.Designer.cs">
+      <DependentUpon>ucReceiptViewer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucRoleMaster.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucRoleMaster.Designer.cs">
+      <DependentUpon>ucRoleMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucSetRetrievalFolder.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucSetRetrievalFolder.designer.cs">
+      <DependentUpon>ucSetRetrievalFolder.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucUserMaster.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucUserMaster.designer.cs">
+      <DependentUpon>ucUserMaster.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ucWareHouseRetrival.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Controls\ucWareHouseRetrival.designer.cs">
+      <DependentUpon>ucWareHouseRetrival.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormMDI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormMDI.Designer.cs">
+      <DependentUpon>FormMDI.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmChangePassword.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmChangePassword.designer.cs">
+      <DependentUpon>frmChangePassword.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDumpRecordSelectionOnCAFBarcodeManualReceipt.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDumpRecordSelectionOnCAFBarcodeManualReceipt.designer.cs">
+      <DependentUpon>frmDumpRecordSelectionOnCAFBarcodeManualReceipt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDumpRecordSelectionOnCAFBarcode.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDumpRecordSelectionOnCAFBarcode.designer.cs">
+      <DependentUpon>frmDumpRecordSelectionOnCAFBarcode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDumpRecordSelectionOnMobileManualReceipt.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDumpRecordSelectionOnMobileManualReceipt.designer.cs">
+      <DependentUpon>frmDumpRecordSelectionOnMobileManualReceipt.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmMissingReceiptRecordSelectionOnMobile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmMissingReceiptRecordSelectionOnMobile.designer.cs">
+      <DependentUpon>frmMissingReceiptRecordSelectionOnMobile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmDumpRecordSelectionOnMobile.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmDumpRecordSelectionOnMobile.designer.cs">
+      <DependentUpon>frmDumpRecordSelectionOnMobile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MsgBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsCompleteCartonReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsCompleteCartonReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsHourlyProductivityReceiptReport.cs">
+      <DependentUpon>dsHourlyProductivityReceiptReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsHourlyProductivityReceiptReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsHourlyProductivityReceiptReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsIncompleteCartonReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsIncompleteCartonReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsInwardReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsInwardReport.xsd</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Reports\dsMissingReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsMissingReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsRetrievalReceiptPendingReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRetrievalReceiptPendingReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsRetrievalReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsRetrievalReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsSegregationReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsSegregationReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsWarehouseManualReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsWarehouseManualReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\dsWarehouseReport.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>dsWarehouseReport.xsd</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucRetrievalReceiptPendingReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucRetrievalReceiptPendingReport.designer.cs">
+      <DependentUpon>ucRetrievalReceiptPendingReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucRetrievalReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucRetrievalReport.designer.cs">
+      <DependentUpon>ucRetrievalReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucInwardReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucInwardReport.designer.cs">
+      <DependentUpon>ucInwardReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucIncompleteCartonReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucIncompleteCartonReport.designer.cs">
+      <DependentUpon>ucIncompleteCartonReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucCompleteCartonReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucCompleteCartonReport.designer.cs">
+      <DependentUpon>ucCompleteCartonReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucHourlyProductivityReceiptReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucHourlyProductivityReceiptReport.designer.cs">
+      <DependentUpon>ucHourlyProductivityReceiptReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucMissingReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucMissingReport.designer.cs">
+      <DependentUpon>ucMissingReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucSegregationReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucSegregationReport.designer.cs">
+      <DependentUpon>ucSegregationReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucWarehouseManualReceiptReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucWarehouseManualReceiptReport.designer.cs">
+      <DependentUpon>ucWarehouseManualReceiptReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\ucWarehouseReceiptReport.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Reports\ucWarehouseReceiptReport.designer.cs">
+      <DependentUpon>ucWarehouseReceiptReport.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceAcceptReceipt\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceAgencyMaster\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceBarcodePrint\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceBoxPrint\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceCartonConfiguration\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceCartonReassignment\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceInward\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceLoginWL\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceManualReceipt\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceMissingReceipt\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceReceipt\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceReports\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceRetrivedReceipt\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceRoleManag\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceRole\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServiceSegregation\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\ServicewsWarehouseReceiptViewer\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Style\Paint.cs" />
+    <Content Include="DLL\CrystalDecisions.ReportAppServer.CommonObjectModel.dll" />
+    <Content Include="Final_logo_kairee.ico" />
+    <Content Include="Reports\rdHourlyProductivityReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Resources\bgimage.jpg" />
+    <Content Include="Resources\Final_logo_kairee.ico" />
+    <Content Include="Resources\Kairee_Logo.ico" />
+    <Content Include="Reports\rdMissingReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\rdSegregationReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\rdWarehouseReceiptReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\rdIncompleteCartonReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\rdCompleteCartonReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ZingworksLLP.ico" />
+    <None Include="Reports\dsRetrievalReceiptPendingReport.xsc">
+      <DependentUpon>dsRetrievalReceiptPendingReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsRetrievalReceiptPendingReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRetrievalReceiptPendingReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsRetrievalReceiptPendingReport.xss">
+      <DependentUpon>dsRetrievalReceiptPendingReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsRetrievalReport.xsc">
+      <DependentUpon>dsRetrievalReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsRetrievalReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsRetrievalReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsRetrievalReport.xss">
+      <DependentUpon>dsRetrievalReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsWarehouseManualReport.xsc">
+      <DependentUpon>dsWarehouseManualReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsWarehouseManualReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsWarehouseManualReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsWarehouseManualReport.xss">
+      <DependentUpon>dsWarehouseManualReport.xsd</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceManualReceipt\wsManualReceipt.wsdl" />
+    <None Include="Service References\ServiceRetrivedReceipt\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceRetrivedReceipt\configuration.svcinfo" />
+    <None Include="Service References\ServiceRetrivedReceipt\configuration91.svcinfo" />
+    <None Include="Service References\ServiceRetrivedReceipt\wsRetrivedReceipt.disco" />
+    <None Include="Controls\dsBoxPrint.xsc">
+      <DependentUpon>dsBoxPrint.xsd</DependentUpon>
+    </None>
+    <None Include="Controls\dsBoxPrint.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsBoxPrint.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Controls\dsBoxPrint.xss">
+      <DependentUpon>dsBoxPrint.xsd</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceBoxPrint\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceBoxPrint\configuration.svcinfo" />
+    <None Include="Service References\ServiceBoxPrint\configuration91.svcinfo" />
+    <None Include="Service References\ServiceBoxPrint\wsBoxPrint.disco" />
+    <Content Include="Controls\rdBoxPrint.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Controls\frmMultipleMobileDetails_Wh.resx">
+      <DependentUpon>frmMultipleMobileDetails_Wh.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\frmRetrivedGenerateBox.resx">
+      <DependentUpon>frmRetrivedGenerateBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucBoxPrint.resx">
+      <DependentUpon>ucBoxPrint.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucGenerateWarehouseRetrivedCarton.resx">
+      <DependentUpon>ucGenerateWarehouseRetrivedCarton.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucManualReceipt.resx">
+      <DependentUpon>ucManualReceipt.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucRetrivalUpload.resx">
+      <DependentUpon>ucRetrivalUpload.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucRetrivedReceipt.resx">
+      <DependentUpon>ucRetrivedReceipt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucSetRetrievalFolder.resx">
+      <DependentUpon>ucSetRetrievalFolder.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucWareHouseRetrival.resx">
+      <DependentUpon>ucWareHouseRetrival.cs</DependentUpon>
+    </EmbeddedResource>
+    <Content Include="Reports\rdRetrievalReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\rdRetrievalReceiptPendingReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="frmDumpRecordSelectionOnCAFBarcodeManualReceipt.resx">
+      <DependentUpon>frmDumpRecordSelectionOnCAFBarcodeManualReceipt.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDumpRecordSelectionOnCAFBarcode.resx">
+      <DependentUpon>frmDumpRecordSelectionOnCAFBarcode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDumpRecordSelectionOnMobileManualReceipt.resx">
+      <DependentUpon>frmDumpRecordSelectionOnMobileManualReceipt.cs</DependentUpon>
+    </EmbeddedResource>
+    <Content Include="Reports\rdWarehouseManualReceiptReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="MsgBox.resx">
+      <DependentUpon>MsgBox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ucRetrievalReceiptPendingReport.resx">
+      <DependentUpon>ucRetrievalReceiptPendingReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ucRetrievalReport.resx">
+      <DependentUpon>ucRetrievalReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ucIncompleteCartonReport.resx">
+      <DependentUpon>ucIncompleteCartonReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ucCompleteCartonReport.resx">
+      <DependentUpon>ucCompleteCartonReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ucHourlyProductivityReceiptReport.resx">
+      <DependentUpon>ucHourlyProductivityReceiptReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ucWarehouseManualReceiptReport.resx">
+      <DependentUpon>ucWarehouseManualReceiptReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ucWarehouseReceiptReport.resx">
+      <DependentUpon>ucWarehouseReceiptReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Reports\dsCompleteCartonReport.xsc">
+      <DependentUpon>dsCompleteCartonReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsCompleteCartonReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsCompleteCartonReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsCompleteCartonReport.xss">
+      <DependentUpon>dsCompleteCartonReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsHourlyProductivityReceiptReport.xsc">
+      <DependentUpon>dsHourlyProductivityReceiptReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsHourlyProductivityReceiptReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsHourlyProductivityReceiptReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsHourlyProductivityReceiptReport.xss">
+      <DependentUpon>dsHourlyProductivityReceiptReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsIncompleteCartonReport.xsc">
+      <DependentUpon>dsIncompleteCartonReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsIncompleteCartonReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsIncompleteCartonReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsIncompleteCartonReport.xss">
+      <DependentUpon>dsIncompleteCartonReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsWarehouseReport.xsc">
+      <DependentUpon>dsWarehouseReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsWarehouseReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsWarehouseReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsWarehouseReport.xss">
+      <DependentUpon>dsWarehouseReport.xsd</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceBarcodePrint\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceBarcodePrint\configuration.svcinfo" />
+    <None Include="Service References\ServiceBarcodePrint\configuration91.svcinfo" />
+    <None Include="Service References\ServiceBarcodePrint\wsBarcodePrinting.disco" />
+    <None Include="Controls\dsInwardBarcodePrint.xsc">
+      <DependentUpon>dsInwardBarcodePrint.xsd</DependentUpon>
+    </None>
+    <None Include="Controls\dsInwardBarcodePrint.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsInwardBarcodePrint.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Controls\dsInwardBarcodePrint.xss">
+      <DependentUpon>dsInwardBarcodePrint.xsd</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceBarcodePrint\wsBarcodePrinting.wsdl" />
+    <None Include="Service References\ServiceBoxPrint\wsBoxPrint.wsdl" />
+    <None Include="Service References\ServiceCartonReassignment\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceCartonReassignment\configuration.svcinfo" />
+    <None Include="Service References\ServiceCartonReassignment\configuration91.svcinfo" />
+    <None Include="Service References\ServiceCartonReassignment\wsCartonReassignment.disco" />
+    <Content Include="Controls\rdInwardBarcodePrinting.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Controls\ucCartonReassignment.resx">
+      <DependentUpon>ucCartonReassignment.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucInwardBarcodePrinting.resx">
+      <DependentUpon>ucInwardBarcodePrinting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ucMissingReport.resx">
+      <DependentUpon>ucMissingReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\ucSegregationReport.resx">
+      <DependentUpon>ucSegregationReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Reports\dsInwardReport.xsc">
+      <DependentUpon>dsInwardReport.xsd</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <Content Include="Reports\dsInwardReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsInwardReport.Designer.cs</LastGenOutput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Reports\dsInwardReport.xss">
+      <DependentUpon>dsInwardReport.xsd</DependentUpon>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Reports\dsMissingReport.xsc">
+      <DependentUpon>dsMissingReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsMissingReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsMissingReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsMissingReport.xss">
+      <DependentUpon>dsMissingReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsSegregationReport.xsc">
+      <DependentUpon>dsSegregationReport.xsd</DependentUpon>
+    </None>
+    <None Include="Reports\dsSegregationReport.xsd">
+      <SubType>Designer</SubType>
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>dsSegregationReport.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Reports\dsSegregationReport.xss">
+      <DependentUpon>dsSegregationReport.xsd</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceCartonReassignment\wsCartonReassignment.wsdl" />
+    <None Include="Service References\ServiceReports\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceReports\configuration.svcinfo" />
+    <None Include="Service References\ServiceReports\configuration91.svcinfo" />
+    <None Include="Service References\ServiceReports\wsReports.disco" />
+    <Content Include="Reports\rdInwardReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <EmbeddedResource Include="Reports\ucInwardReport.resx">
+      <DependentUpon>ucInwardReport.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Service References\ServiceMissingReceipt\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceMissingReceipt\configuration.svcinfo" />
+    <None Include="Service References\ServiceMissingReceipt\configuration91.svcinfo" />
+    <None Include="Service References\ServiceMissingReceipt\wsMissingReceipt.disco" />
+    <None Include="Service References\ServiceMissingReceipt\wsMissingReceipt.wsdl" />
+    <None Include="Service References\ServiceReports\wsReports.wsdl" />
+    <None Include="Service References\ServiceRetrivedReceipt\wsRetrivedReceipt.wsdl" />
+    <None Include="Service References\ServiceSegregation\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceSegregation\configuration.svcinfo" />
+    <None Include="Service References\ServiceSegregation\configuration91.svcinfo" />
+    <None Include="Service References\ServiceSegregation\wsSegregation.disco" />
+    <None Include="Service References\ServiceInward\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceInward\configuration.svcinfo" />
+    <None Include="Service References\ServiceInward\configuration91.svcinfo" />
+    <None Include="Service References\ServiceInward\wsInward.disco" />
+    <None Include="Service References\ServiceInward\wsInward.wsdl" />
+    <None Include="Service References\ServiceSegregation\wsSegregation.wsdl" />
+    <None Include="Service References\ServicewsWarehouseReceiptViewer\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServicewsWarehouseReceiptViewer\configuration.svcinfo" />
+    <None Include="Service References\ServicewsWarehouseReceiptViewer\configuration91.svcinfo" />
+    <None Include="Service References\ServicewsWarehouseReceiptViewer\wsWarehouseReceiptViewer.disco" />
+    <None Include="Service References\ServiceCartonConfiguration\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceCartonConfiguration\configuration.svcinfo" />
+    <None Include="Service References\ServiceCartonConfiguration\configuration91.svcinfo" />
+    <None Include="Service References\ServiceCartonConfiguration\wsCartonConfiguration.disco" />
+    <None Include="Service References\ServiceAcceptReceipt\MPWarehouseChurn.UI.ServiceAcceptReceipt.V_ReceiptBox.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAgencyMaster\MPWarehouseChurn.UI.ServiceAgencyMaster.ArrayOfTblAgencyMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAgencyMaster\MPWarehouseChurn.UI.ServiceAgencyMaster.tblAgencyMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceCartonConfiguration\wsCartonConfiguration.wsdl" />
+    <None Include="Service References\ServiceLoginWL\MPWarehouseChurn.UI.ServiceLoginWL.ArrayOfTblAgencyMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceLoginWL\MPWarehouseChurn.UI.ServiceLoginWL.ArrayOfTblRegionMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceLoginWL\MPWarehouseChurn.UI.ServiceLoginWL.ArrayOfTblRoleMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceLoginWL\MPWarehouseChurn.UI.ServiceLoginWL.ArrayOfTblSpokeMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceLoginWL\MPWarehouseChurn.UI.ServiceLoginWL.ArrayOfTblUser.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceLoginWL\MPWarehouseChurn.UI.ServiceLoginWL.tblConfiguration.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceLoginWL\MPWarehouseChurn.UI.ServiceLoginWL.tblUser.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReceipt\MPWarehouseChurn.UI.ServiceReceipt.ArrayOfTblActivationDump.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReceipt\MPWarehouseChurn.UI.ServiceReceipt.V_ReceiptBox.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReceipt\MPWarehouseChurn.UI.ServiceReceipt.V_ReceiptBoxPulp.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceRoleManag\MPWarehouseChurn.UI.ServiceRoleManag.ArrayOfTblMainMenuMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceRoleManag\MPWarehouseChurn.UI.ServiceRoleManag.ArrayOfTblRoleMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceRoleManag\MPWarehouseChurn.UI.ServiceRoleManag.STP_CheckControlPermissionResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceRoleManag\MPWarehouseChurn.UI.ServiceRoleManag.STP_MenuRoleRelationResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceRoleManag\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceRoleManag\configuration.svcinfo" />
+    <None Include="Service References\ServiceRoleManag\configuration91.svcinfo" />
+    <None Include="Service References\ServiceRoleManag\wsRoleManagement.disco" />
+    <EmbeddedResource Include="Controls\FrmMessagebox.resx">
+      <DependentUpon>FrmMessagebox.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucMissingReceipt.resx">
+      <DependentUpon>ucMissingReceipt.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucSegregation.resx">
+      <DependentUpon>ucSegregation.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucReceipt.resx">
+      <DependentUpon>ucReceipt.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucCartonConfiguration.resx">
+      <DependentUpon>ucCartonConfiguration.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucInward.resx">
+      <DependentUpon>ucInward.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucRoleManagement.resx">
+      <DependentUpon>ucRoleManagement.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucReceiptViewer.resx">
+      <DependentUpon>ucReceiptViewer.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmChangePassword.resx">
+      <DependentUpon>frmChangePassword.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <None Include="Service References\ServiceRoleManag\wsRoleManagement.wsdl" />
+    <None Include="Service References\ServiceRole\MPWarehouseChurn.UI.ServiceRole.ArrayOfTblRoleMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceRole\MPWarehouseChurn.UI.ServiceRole.tblRoleMaster.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceReceipt\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceReceipt\configuration.svcinfo" />
+    <None Include="Service References\ServiceReceipt\configuration91.svcinfo" />
+    <None Include="Service References\ServiceReceipt\wsReceipt.disco" />
+    <None Include="Service References\ServiceReceipt\wsReceipt.wsdl" />
+    <None Include="Service References\ServiceRole\wsRoleMaster1.disco" />
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.ArrayOfLong.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.ArrayOfTblCourierDetailsWL.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.ArrayOfTblCourierMasterWL.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.ArrayOfTblDistributorMasterWL.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.ArrayOfTblMobileValidSery.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.ArrayOfTblReceiptDetail.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.ArrayOfTblRegionMasterWL.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.ArrayOfTblSkyPack.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.STP_getRunnerNameResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.tblSkyPack.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Idea_MH_Churn.UI.ServiceAcceptReceipt.V_ReceiptBox.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ServiceAcceptReceipt\configuration.svcinfo" />
+    <None Include="Service References\ServiceAcceptReceipt\configuration91.svcinfo" />
+    <None Include="Service References\ServiceAcceptReceipt\wsAcceptReceipt.disco" />
+    <None Include="Service References\ServiceAcceptReceipt\wsAcceptReceipt.wsdl" />
+    <EmbeddedResource Include="Controls\ucAgencyMaster.resx">
+      <DependentUpon>ucAgencyMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucLoginManager.resx">
+      <DependentUpon>ucLoginManager.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucRoleMaster.resx">
+      <DependentUpon>ucRoleMaster.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Controls\ucUserMaster.resx">
+      <DependentUpon>ucUserMaster.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormMDI.resx">
+      <DependentUpon>FormMDI.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmMissingReceiptRecordSelectionOnMobile.resx">
+      <DependentUpon>frmMissingReceiptRecordSelectionOnMobile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmDumpRecordSelectionOnMobile.resx">
+      <DependentUpon>frmDumpRecordSelectionOnMobile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <None Include="Service References\ServiceAgencyMaster\wsAgencyMaster.wsdl" />
+    <None Include="Service References\ServiceLoginWL\wsLoginWL.wsdl" />
+    <None Include="Service References\ServiceRole\wsRoleMaster1.wsdl" />
+    <None Include="Service References\ServicewsWarehouseReceiptViewer\wsWarehouseReceiptViewer.wsdl" />
+    <None Include="Service References\ServiceManualReceipt\wsManualReceipt.disco" />
+    <None Include="Service References\ServiceManualReceipt\configuration91.svcinfo" />
+    <None Include="Service References\ServiceManualReceipt\configuration.svcinfo" />
+    <None Include="Service References\ServiceManualReceipt\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Resources\ZingworksLLP.ico" />
+    <Content Include="StandardFormats\RetrivedUploadFormat.xls">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <PublishFile Include="Microsoft.ReportViewer.ProcessingObjectModel">
+      <Visible>False</Visible>
+      <Group>
+      </Group>
+      <TargetPath>
+      </TargetPath>
+      <PublishState>Exclude</PublishState>
+      <IncludeHash>True</IncludeHash>
+      <FileType>Assembly</FileType>
+    </PublishFile>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ServiceAcceptReceipt\" />
+    <WCFMetadataStorage Include="Service References\ServiceAgencyMaster\" />
+    <WCFMetadataStorage Include="Service References\ServiceBarcodePrint\" />
+    <WCFMetadataStorage Include="Service References\ServiceBoxPrint\" />
+    <WCFMetadataStorage Include="Service References\ServiceCartonConfiguration\" />
+    <WCFMetadataStorage Include="Service References\ServiceCartonReassignment\" />
+    <WCFMetadataStorage Include="Service References\ServiceInward\" />
+    <WCFMetadataStorage Include="Service References\ServiceLoginWL\" />
+    <WCFMetadataStorage Include="Service References\ServiceManualReceipt\" />
+    <WCFMetadataStorage Include="Service References\ServiceMissingReceipt\" />
+    <WCFMetadataStorage Include="Service References\ServiceReceipt\" />
+    <WCFMetadataStorage Include="Service References\ServiceReports\" />
+    <WCFMetadataStorage Include="Service References\ServiceRetrivedReceipt\" />
+    <WCFMetadataStorage Include="Service References\ServiceRoleManag\" />
+    <WCFMetadataStorage Include="Service References\ServiceRole\" />
+    <WCFMetadataStorage Include="Service References\ServiceSegregation\" />
+    <WCFMetadataStorage Include="Service References\ServicewsWarehouseReceiptViewer\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceAgencyMaster\wsAgencyMaster.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceAgencyMaster\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceAgencyMaster\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceAgencyMaster\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceRole\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceRole\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceRole\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.4.5">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 4.5</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceLoginWL\wsLoginWL.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceLoginWL\configuration91.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceLoginWL\configuration.svcinfo" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\ServiceLoginWL\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="DLL\KaireeSystemsNumberTextBox.dll" />
+    <None Include="Resources\MSLightblue.JPG" />
+    <None Include="Resources\msDarkblue.JPG" />
+    <None Include="Resources\MenubgBlue.jpg" />
+    <None Include="Resources\menu_strip_old.gif" />
+    <None Include="Resources\menu_strip_new.gif" />
+    <None Include="Resources\menu_strip.gif" />
+    <None Include="Resources\loginbg.jpg" />
+    <None Include="Resources\backgroundimage1.jpg" />
+    <Content Include="Resources\Close.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

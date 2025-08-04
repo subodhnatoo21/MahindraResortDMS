@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsRetrievalReport" targetNamespace="http://tempuri.org/dsRetrievalReport.xsd" xmlns:mstns="http://tempuri.org/dsRetrievalReport.xsd" xmlns="http://tempuri.org/dsRetrievalReport.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="IdeaMPChurnConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="IdeaMPChurnConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.MahindraResortDMS.UI.Properties.Settings.GlobalReference.Default.IdeaMPChurnConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsRetrievalReport" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsRetrievalReport" msprop:Generator_UserDSName="dsRetrievalReport">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="STP_Reports_RetrievalReport" msprop:Generator_TableClassName="STP_Reports_RetrievalReportDataTable" msprop:Generator_TableVarName="tableSTP_Reports_RetrievalReport" msprop:Generator_TablePropName="STP_Reports_RetrievalReport" msprop:Generator_RowDeletingName="STP_Reports_RetrievalReportRowDeleting" msprop:Generator_RowChangingName="STP_Reports_RetrievalReportRowChanging" msprop:Generator_RowEvHandlerName="STP_Reports_RetrievalReportRowChangeEventHandler" msprop:Generator_RowDeletedName="STP_Reports_RetrievalReportRowDeleted" msprop:Generator_UserTableName="STP_Reports_RetrievalReport" msprop:Generator_RowChangedName="STP_Reports_RetrievalReportRowChanged" msprop:Generator_RowEvArgName="STP_Reports_RetrievalReportRowChangeEvent" msprop:Generator_RowClassName="STP_Reports_RetrievalReportRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="WHCartonNo" msprop:Generator_ColumnVarNameInTable="columnWHCartonNo" msprop:Generator_ColumnPropNameInRow="WHCartonNo" msprop:Generator_ColumnPropNameInTable="WHCartonNoColumn" msprop:Generator_UserColumnName="WHCartonNo" type="xs:long" minOccurs="0" />
+              <xs:element name="WHFolderNo" msprop:Generator_ColumnVarNameInTable="columnWHFolderNo" msprop:Generator_ColumnPropNameInRow="WHFolderNo" msprop:Generator_ColumnPropNameInTable="WHFolderNoColumn" msprop:Generator_UserColumnName="WHFolderNo" type="xs:long" minOccurs="0" />
+              <xs:element name="WHFormNo" msprop:Generator_ColumnVarNameInTable="columnWHFormNo" msprop:Generator_ColumnPropNameInRow="WHFormNo" msprop:Generator_ColumnPropNameInTable="WHFormNoColumn" msprop:Generator_UserColumnName="WHFormNo" type="xs:long" minOccurs="0" />
+              <xs:element name="CustomerName" msprop:Generator_ColumnVarNameInTable="columnCustomerName" msprop:Generator_ColumnPropNameInRow="CustomerName" msprop:Generator_ColumnPropNameInTable="CustomerNameColumn" msprop:Generator_UserColumnName="CustomerName" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="200" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="MobileNo" msprop:Generator_ColumnVarNameInTable="columnMobileNo" msprop:Generator_ColumnPropNameInRow="MobileNo" msprop:Generator_ColumnPropNameInTable="MobileNoColumn" msprop:Generator_UserColumnName="MobileNo" type="xs:long" minOccurs="0" />
+              <xs:element name="CAFBarcode" msprop:Generator_ColumnVarNameInTable="columnCAFBarcode" msprop:Generator_ColumnPropNameInRow="CAFBarcode" msprop:Generator_ColumnPropNameInTable="CAFBarcodeColumn" msprop:Generator_UserColumnName="CAFBarcode" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="20" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="NewCartonNo" msprop:Generator_ColumnVarNameInTable="columnNewCartonNo" msprop:Generator_ColumnPropNameInRow="NewCartonNo" msprop:Generator_ColumnPropNameInTable="NewCartonNoColumn" msprop:Generator_UserColumnName="NewCartonNo" type="xs:long" minOccurs="0" />
+              <xs:element name="NewFolderNo" msprop:Generator_ColumnVarNameInTable="columnNewFolderNo" msprop:Generator_ColumnPropNameInRow="NewFolderNo" msprop:Generator_ColumnPropNameInTable="NewFolderNoColumn" msprop:Generator_UserColumnName="NewFolderNo" type="xs:long" minOccurs="0" />
+              <xs:element name="NewFormNo" msprop:Generator_ColumnVarNameInTable="columnNewFormNo" msprop:Generator_ColumnPropNameInRow="NewFormNo" msprop:Generator_ColumnPropNameInTable="NewFormNoColumn" msprop:Generator_UserColumnName="NewFormNo" type="xs:long" minOccurs="0" />
+              <xs:element name="RetrievalDoneBy" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnRetrievalDoneBy" msprop:Generator_ColumnPropNameInRow="RetrievalDoneBy" msprop:Generator_ColumnPropNameInTable="RetrievalDoneByColumn" msprop:Generator_UserColumnName="RetrievalDoneBy" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="101" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="RetrievalDoneDate" msprop:Generator_ColumnVarNameInTable="columnRetrievalDoneDate" msprop:Generator_ColumnPropNameInRow="RetrievalDoneDate" msprop:Generator_ColumnPropNameInTable="RetrievalDoneDateColumn" msprop:Generator_UserColumnName="RetrievalDoneDate" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="RetrievalReceiptDoneBy" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnRetrievalReceiptDoneBy" msprop:Generator_ColumnPropNameInRow="RetrievalReceiptDoneBy" msprop:Generator_ColumnPropNameInTable="RetrievalReceiptDoneByColumn" msprop:Generator_UserColumnName="RetrievalReceiptDoneBy" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="101" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="RetrievalReceiptDoneDate" msprop:Generator_ColumnVarNameInTable="columnRetrievalReceiptDoneDate" msprop:Generator_ColumnPropNameInRow="RetrievalReceiptDoneDate" msprop:Generator_ColumnPropNameInTable="RetrievalReceiptDoneDateColumn" msprop:Generator_UserColumnName="RetrievalReceiptDoneDate" type="xs:dateTime" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

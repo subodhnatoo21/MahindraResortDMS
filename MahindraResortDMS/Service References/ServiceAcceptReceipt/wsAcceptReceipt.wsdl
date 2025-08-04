@@ -1,0 +1,1897 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetAllopenBox">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="_RegionID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllopenBoxResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllopenBoxResult" type="tns:ArrayOfV_ReceiptBox" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfV_ReceiptBox">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="V_ReceiptBox" nillable="true" type="tns:V_ReceiptBox" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="V_ReceiptBox">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ReceiptBoxID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CartonNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormNo" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LoginTime" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="RegionID" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Display" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetMAxCartonNo">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetMAxCartonNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetMAxCartonNoResult" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMaxFolderNo">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetMaxFolderNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetMaxFolderNoResult" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertBoxNORecord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="obj" type="tns:ArrayOfTblReceiptBoxWL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblReceiptBoxWL">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblReceiptBoxWL" nillable="true" type="tns:tblReceiptBoxWL" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblReceiptBoxWL">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ReceiptBoxID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CartonNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormNo" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Login" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="LoginTime" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="Status" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="RegionID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataEntrylock" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="BarcodeFlag" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertBoxNORecordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertBoxNORecordResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetServerDate">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServerDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetServerDateResult" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckFolderIsOpen">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="FolderNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckFolderIsOpenResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckFolderIsOpenResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateFolderNORecord">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="obj" type="tns:tblReceiptBoxWL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateFolderNORecordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateFolderNORecordResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMAxCartonNoAgainstRegion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="_regionID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMAxCartonNoAgainstRegionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetMAxCartonNoAgainstRegionResult" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllAcceptReeiptRegion">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllAcceptReeiptRegionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllAcceptReeiptRegionResult" type="tns:ArrayOfTblRegionMasterWL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblRegionMasterWL">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblRegionMasterWL" nillable="true" type="tns:tblRegionMasterWL" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblRegionMasterWL">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="RegionID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="RegionName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="RegionCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="SpokeId" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="AOCount" nillable="true" type="s:long" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetBatchListBy">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="_ReceivedDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="_regionid" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetBatchListByResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetBatchListByResult" type="tns:ArrayOfTblCourierDetailsWL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblCourierDetailsWL">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblCourierDetailsWL" nillable="true" type="tns:tblCourierDetailsWL" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblCourierDetailsWL">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CourierDetailID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CourierMasterID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="BatchNo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="SoftCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PhysicalCount" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="AcceptCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="AcceptReceiptCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsAcceptBatchAvailable" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="MajorRejectCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MajorRejectReceiptCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsMajorRejectBatchAvailable" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="MinorRejectCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MinorRejectReceiptCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsMinorRejectBatchAvailable" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="AuditorId" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetMobileDatailsFromSkyPack">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="recevieddate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="region" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="batchno" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="mobileno" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMobileDatailsFromSkyPackResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMobileDatailsFromSkyPackResult" type="tns:tblSkyPack" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="tblSkyPack">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="SkyPackID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CourierDetailID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="AryanReceivedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="DispatchDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="BatchNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="SrNo" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Dealer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CityCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CityName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Location" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CafNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AgencyName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ActivationDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CoID" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="IMSI" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Source" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="AllocationDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="StatusEntryUpload" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DeAgency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EntryUpload" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SimNoBSCS" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServiceClass" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PcoPrepaid" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="RegionID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceiptID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="PhysicalReceived" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceiptCorrectionFlag" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="UBDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="ConsolidatedFileStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DateEntryUpload" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="StatusDE" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="EntryAgency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="L2Rejection" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Agency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PhonjixNormal" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ActualUB" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SkymailIndexNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Process" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Status" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsSkypackReceiptDone" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="JavaDbFlag" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetMaxFormNoAgainstFolderNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="folderno" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="cartonno" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMaxFormNoAgainstFolderNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetMaxFormNoAgainstFolderNoResult" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertIntoTblReceipt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objtoinsert" type="tns:tblReceipt" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="tblReceipt">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ReceiptID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="BatchNo" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ActivationDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="IMSINo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Dealer" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CoID" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="SimNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceivedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="RegionID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="MNPFlag" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="AduitorID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataEntryFlag" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="DataEntryDocID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="SkyPackID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CourierDetailID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="CourierMasterID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceiptStatus" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="RejectReason" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="RejectionDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="OM_ForeignNational" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsSimexReceipt" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="SrStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ReplacementReason" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastRecharge" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastCall" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="AlternateNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DistStamp" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CafAttached" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FirAttached" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Fname" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Mname" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Lname" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdeaFname" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdeaMname" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IdeaLname" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NameMatchStatus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Address1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Address2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="OldNumber" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CorrectionDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CsvFlag" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="CsvDoneOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CsvDoneBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsRetrived" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="OldCartonNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="OldFolderNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="OldFormNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="RetrivedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Retrivedby" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CAFSubmissionDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="isCafDateMismatch" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="SpokeId" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="DistId" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="PickUpType" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsHOReceived" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="HOReceivedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="HOReceivedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="AOAcceptanceBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="AOAcceptanceDoneon" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="AOAcceptanceStatus" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="AOARejectReason" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="isCrystalEntryDone" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="CrystalEntryDoneby" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CrystalEntryDoneon" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CrystalEntryModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CrystalEntryModifiedon" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="OldReceiptStatus" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="OldRejectReason" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="OldOM_ForeignNational" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="AuditCorrectionDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="isWareHouseInward" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="WareHouseInwardDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="WICreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WICreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="WIModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WIModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsImageBasedAudit" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="Pages" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileSize" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="KeyStrokeFileName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="scanFlag" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="ScanTime" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="scanfileID" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="CrystalFirstName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CrystalSimNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MismatchFlag" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsFTAPending" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="FTADoneBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="FTADoneOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="CorrectionDoneBy" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="SimexOldSimNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SimexNewSimNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SimexAmtReceived" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="SimexAddProof" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SimexPhotoProof" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="HandedOverToAgency" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SkymailIndexNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsWareHouseReceipt" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="SupportingDataDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="NameInIdeaDump" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsNameMatched" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorRemark" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DMSCodeStatus" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="ColorScanFlag" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="POADocNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="POIDocNo" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertIntoTblReceiptResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertIntoTblReceiptResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="_Message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateReceiptDoneCount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="obj" type="tns:tblReceipt" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateReceiptDoneCountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateReceiptDoneCountResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMobileSerier">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetMobileSerierResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMobileSerierResult" type="tns:ArrayOfTblMobileValidSery" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblMobileValidSery">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblMobileValidSery" nillable="true" type="tns:tblMobileValidSery" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblMobileValidSery">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="SeriesId" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Series" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsMnp" type="s:unsignedByte" />
+          <s:element minOccurs="0" maxOccurs="1" name="OperatorName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateSkypackReceiptID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="skypackid" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="receiptid" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateSkypackReceiptIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateSkypackReceiptIDResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckMobileReceiptDone">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="mobileno" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="receiveddate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="_regionid" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckMobileReceiptDoneResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckMobileReceiptDoneResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllDistributorList">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllDistributorListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllDistributorListResult" type="tns:ArrayOfTblDistributorMasterWL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblDistributorMasterWL">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblDistributorMasterWL" nillable="true" type="tns:tblDistributorMasterWL" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblDistributorMasterWL">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DistID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="DistCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DistributorName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Circle" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CompanyRegion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="District" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Address" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Pincode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ContactPerson" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MobileNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="SpokeId" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="RegionId" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="AgencyId" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="Zone" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserID" nillable="true" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="ClientCode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCourierMasterDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="_ReceivedDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="_regionid" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="_distid" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="pickuptype" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCourierMasterDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCourierMasterDetailsResult" type="tns:ArrayOfTblCourierMasterWL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblCourierMasterWL">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblCourierMasterWL" nillable="true" type="tns:tblCourierMasterWL" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblCourierMasterWL">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CourierMasterID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="AryanReceivedDate" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="RegionID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="SoftCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="PhysicalCount" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="SkyReceiptDoneCount" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="WithoutSkyReceiptDoneCount" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsReceiptCompleted" nillable="true" type="s:unsignedByte" />
+          <s:element minOccurs="1" maxOccurs="1" name="DistID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="PickupType" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Spokeid" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="PickupTime" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="ControlSheetNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="TopSheetNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PickupTimeOnControlSheet" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="AgencyID" nillable="true" type="s:long" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetMobileDatailsFromSkyPackWithoutBatchNO">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="recevieddate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="region" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="mobileno" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMobileDatailsFromSkyPackWithoutBatchNOResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMobileDatailsFromSkyPackWithoutBatchNOResult" type="tns:tblSkyPack" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertIntoTblReceiptWithoutBatch">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objtoinsert" type="tns:tblReceipt" />
+            <s:element minOccurs="0" maxOccurs="1" name="LstReceiptDetail" type="tns:ArrayOfTblReceiptDetail" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblReceiptDetail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblReceiptDetail" nillable="true" type="tns:tblReceiptDetail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblReceiptDetail">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ReceiptDetailID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="MobileNo" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="ReceiptID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="CorrectionDoneBy" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="CorrectionDoneOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="0" maxOccurs="1" name="Remark" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertIntoTblReceiptWithoutBatchResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertIntoTblReceiptWithoutBatchResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="_Message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllBlockedNumbers">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllBlockedNumbersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllBlockedNumbersResult" type="tns:ArrayOfLong" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfLong">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="long" type="s:long" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckMobileReceiptAgainstFolder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="mobileno" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="_FolderNo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="_regionid" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckMobileReceiptAgainstFolderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckMobileReceiptAgainstFolderResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDistributorsByRegion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="_RegionID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDistributorsByRegionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDistributorsByRegionResult" type="tns:ArrayOfTblDistributorMasterWL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getSimNoByMobileNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="mobileNo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="receivedDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getSimNoByMobileNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getSimNoByMobileNoResult" type="tns:ArrayOfTblSkyPack" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblSkyPack">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblSkyPack" nillable="true" type="tns:tblSkyPack" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="updateIsSkypackReceiptDone">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="mobileNo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="skypackid" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="updateIsSkypackReceiptDoneResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="getSkymailIndexNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="mobileno" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getSkymailIndexNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getSkymailIndexNoResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllDistributorsByRegion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="RegionID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllDistributorsByRegionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllDistributorsByRegionResult" type="tns:ArrayOfTblDistributorMasterWL" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GenerateTblSMSDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objSMSDetails" type="tns:tblSMSDetail" />
+            <s:element minOccurs="0" maxOccurs="1" name="regionName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="distID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="tblSMSDetail">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="FOSMobileNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Circle" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="FOSName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DistCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalAcceptCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="TotalRejectCount" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="SMSReceivedDateTime" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsReply" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="TopSheetNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="From" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDND" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="RefNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="PickupType" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ManualSMS" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GenerateTblSMSDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GenerateTblSMSDetailsResult" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckCourierDetailsbyPickup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ReceivedDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="PickUpType" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DistID" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="RegionID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckCourierDetailsbyPickupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckCourierDetailsbyPickupResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="_message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckDistributorFolderMappingDone">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="FolderNo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="FormNo" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="TopsheetNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckDistributorFolderMappingDoneResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckDistributorFolderMappingDoneResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRunnersByRegion">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="_RegionID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRunnersByRegionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRunnersByRegionResult" type="tns:ArrayOfSTP_getRunnerNameResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfSTP_getRunnerNameResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="STP_getRunnerNameResult" nillable="true" type="tns:STP_getRunnerNameResult" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="STP_getRunnerNameResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="UserID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="RunnerName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckIfAlreadyMobileNoExists">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="MobileNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckIfAlreadyMobileNoExistsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckIfAlreadyMobileNoExistsResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckMobileReceiptAgainstFolderForm">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="MobNo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="FolderNo" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="FormNo" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckMobileReceiptAgainstFolderFormResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CheckMobileReceiptAgainstFolderFormResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BulkInsertIntotblReceipt">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objtoinsert" type="tns:tblReceipt" />
+            <s:element minOccurs="0" maxOccurs="1" name="LstReceiptDetail" type="tns:ArrayOfTblReceiptDetail" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="BulkInsertIntotblReceiptResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="BulkInsertIntotblReceiptResult" type="tns:ArrayOfTblReceiptDetail" />
+            <s:element minOccurs="0" maxOccurs="1" name="_Message" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetAllopenBoxSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllopenBox" />
+  </wsdl:message>
+  <wsdl:message name="GetAllopenBoxSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllopenBoxResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMAxCartonNoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMAxCartonNo" />
+  </wsdl:message>
+  <wsdl:message name="GetMAxCartonNoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMAxCartonNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxFolderNoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMaxFolderNo" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxFolderNoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMaxFolderNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertBoxNORecordSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertBoxNORecord" />
+  </wsdl:message>
+  <wsdl:message name="InsertBoxNORecordSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertBoxNORecordResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerDate" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckFolderIsOpenSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckFolderIsOpen" />
+  </wsdl:message>
+  <wsdl:message name="CheckFolderIsOpenSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckFolderIsOpenResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateFolderNORecordSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateFolderNORecord" />
+  </wsdl:message>
+  <wsdl:message name="UpdateFolderNORecordSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateFolderNORecordResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMAxCartonNoAgainstRegionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMAxCartonNoAgainstRegion" />
+  </wsdl:message>
+  <wsdl:message name="GetMAxCartonNoAgainstRegionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMAxCartonNoAgainstRegionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllAcceptReeiptRegionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllAcceptReeiptRegion" />
+  </wsdl:message>
+  <wsdl:message name="GetAllAcceptReeiptRegionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllAcceptReeiptRegionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetBatchListBySoapIn">
+    <wsdl:part name="parameters" element="tns:GetBatchListBy" />
+  </wsdl:message>
+  <wsdl:message name="GetBatchListBySoapOut">
+    <wsdl:part name="parameters" element="tns:GetBatchListByResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMobileDatailsFromSkyPackSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMobileDatailsFromSkyPack" />
+  </wsdl:message>
+  <wsdl:message name="GetMobileDatailsFromSkyPackSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMobileDatailsFromSkyPackResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxFormNoAgainstFolderNoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMaxFormNoAgainstFolderNo" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxFormNoAgainstFolderNoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMaxFormNoAgainstFolderNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertIntoTblReceiptSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertIntoTblReceipt" />
+  </wsdl:message>
+  <wsdl:message name="InsertIntoTblReceiptSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertIntoTblReceiptResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateReceiptDoneCountSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateReceiptDoneCount" />
+  </wsdl:message>
+  <wsdl:message name="UpdateReceiptDoneCountSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateReceiptDoneCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMobileSerierSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMobileSerier" />
+  </wsdl:message>
+  <wsdl:message name="GetMobileSerierSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMobileSerierResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateSkypackReceiptIDSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateSkypackReceiptID" />
+  </wsdl:message>
+  <wsdl:message name="UpdateSkypackReceiptIDSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateSkypackReceiptIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckMobileReceiptDoneSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckMobileReceiptDone" />
+  </wsdl:message>
+  <wsdl:message name="CheckMobileReceiptDoneSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckMobileReceiptDoneResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllDistributorListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllDistributorList" />
+  </wsdl:message>
+  <wsdl:message name="GetAllDistributorListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllDistributorListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCourierMasterDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCourierMasterDetails" />
+  </wsdl:message>
+  <wsdl:message name="GetCourierMasterDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCourierMasterDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMobileDatailsFromSkyPackWithoutBatchNOSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMobileDatailsFromSkyPackWithoutBatchNO" />
+  </wsdl:message>
+  <wsdl:message name="GetMobileDatailsFromSkyPackWithoutBatchNOSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMobileDatailsFromSkyPackWithoutBatchNOResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertIntoTblReceiptWithoutBatchSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertIntoTblReceiptWithoutBatch" />
+  </wsdl:message>
+  <wsdl:message name="InsertIntoTblReceiptWithoutBatchSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertIntoTblReceiptWithoutBatchResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBlockedNumbersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllBlockedNumbers" />
+  </wsdl:message>
+  <wsdl:message name="GetAllBlockedNumbersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllBlockedNumbersResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckMobileReceiptAgainstFolderSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckMobileReceiptAgainstFolder" />
+  </wsdl:message>
+  <wsdl:message name="CheckMobileReceiptAgainstFolderSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckMobileReceiptAgainstFolderResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDistributorsByRegionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDistributorsByRegion" />
+  </wsdl:message>
+  <wsdl:message name="GetDistributorsByRegionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDistributorsByRegionResponse" />
+  </wsdl:message>
+  <wsdl:message name="getSimNoByMobileNoSoapIn">
+    <wsdl:part name="parameters" element="tns:getSimNoByMobileNo" />
+  </wsdl:message>
+  <wsdl:message name="getSimNoByMobileNoSoapOut">
+    <wsdl:part name="parameters" element="tns:getSimNoByMobileNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="updateIsSkypackReceiptDoneSoapIn">
+    <wsdl:part name="parameters" element="tns:updateIsSkypackReceiptDone" />
+  </wsdl:message>
+  <wsdl:message name="updateIsSkypackReceiptDoneSoapOut">
+    <wsdl:part name="parameters" element="tns:updateIsSkypackReceiptDoneResponse" />
+  </wsdl:message>
+  <wsdl:message name="getSkymailIndexNoSoapIn">
+    <wsdl:part name="parameters" element="tns:getSkymailIndexNo" />
+  </wsdl:message>
+  <wsdl:message name="getSkymailIndexNoSoapOut">
+    <wsdl:part name="parameters" element="tns:getSkymailIndexNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllDistributorsByRegionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllDistributorsByRegion" />
+  </wsdl:message>
+  <wsdl:message name="GetAllDistributorsByRegionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllDistributorsByRegionResponse" />
+  </wsdl:message>
+  <wsdl:message name="GenerateTblSMSDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GenerateTblSMSDetails" />
+  </wsdl:message>
+  <wsdl:message name="GenerateTblSMSDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GenerateTblSMSDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckCourierDetailsbyPickupSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckCourierDetailsbyPickup" />
+  </wsdl:message>
+  <wsdl:message name="CheckCourierDetailsbyPickupSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckCourierDetailsbyPickupResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckDistributorFolderMappingDoneSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckDistributorFolderMappingDone" />
+  </wsdl:message>
+  <wsdl:message name="CheckDistributorFolderMappingDoneSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckDistributorFolderMappingDoneResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRunnersByRegionSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRunnersByRegion" />
+  </wsdl:message>
+  <wsdl:message name="GetRunnersByRegionSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRunnersByRegionResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckIfAlreadyMobileNoExistsSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckIfAlreadyMobileNoExists" />
+  </wsdl:message>
+  <wsdl:message name="CheckIfAlreadyMobileNoExistsSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckIfAlreadyMobileNoExistsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckMobileReceiptAgainstFolderFormSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckMobileReceiptAgainstFolderForm" />
+  </wsdl:message>
+  <wsdl:message name="CheckMobileReceiptAgainstFolderFormSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckMobileReceiptAgainstFolderFormResponse" />
+  </wsdl:message>
+  <wsdl:message name="BulkInsertIntotblReceiptSoapIn">
+    <wsdl:part name="parameters" element="tns:BulkInsertIntotblReceipt" />
+  </wsdl:message>
+  <wsdl:message name="BulkInsertIntotblReceiptSoapOut">
+    <wsdl:part name="parameters" element="tns:BulkInsertIntotblReceiptResponse" />
+  </wsdl:message>
+  <wsdl:portType name="wsAcceptReceiptSoap">
+    <wsdl:operation name="GetAllopenBox">
+      <wsdl:input message="tns:GetAllopenBoxSoapIn" />
+      <wsdl:output message="tns:GetAllopenBoxSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMAxCartonNo">
+      <wsdl:input message="tns:GetMAxCartonNoSoapIn" />
+      <wsdl:output message="tns:GetMAxCartonNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxFolderNo">
+      <wsdl:input message="tns:GetMaxFolderNoSoapIn" />
+      <wsdl:output message="tns:GetMaxFolderNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertBoxNORecord">
+      <wsdl:input message="tns:InsertBoxNORecordSoapIn" />
+      <wsdl:output message="tns:InsertBoxNORecordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDate">
+      <wsdl:input message="tns:GetServerDateSoapIn" />
+      <wsdl:output message="tns:GetServerDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckFolderIsOpen">
+      <wsdl:input message="tns:CheckFolderIsOpenSoapIn" />
+      <wsdl:output message="tns:CheckFolderIsOpenSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateFolderNORecord">
+      <wsdl:input message="tns:UpdateFolderNORecordSoapIn" />
+      <wsdl:output message="tns:UpdateFolderNORecordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMAxCartonNoAgainstRegion">
+      <wsdl:input message="tns:GetMAxCartonNoAgainstRegionSoapIn" />
+      <wsdl:output message="tns:GetMAxCartonNoAgainstRegionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAcceptReeiptRegion">
+      <wsdl:input message="tns:GetAllAcceptReeiptRegionSoapIn" />
+      <wsdl:output message="tns:GetAllAcceptReeiptRegionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBatchListBy">
+      <wsdl:input message="tns:GetBatchListBySoapIn" />
+      <wsdl:output message="tns:GetBatchListBySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileDatailsFromSkyPack">
+      <wsdl:input message="tns:GetMobileDatailsFromSkyPackSoapIn" />
+      <wsdl:output message="tns:GetMobileDatailsFromSkyPackSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxFormNoAgainstFolderNo">
+      <wsdl:input message="tns:GetMaxFormNoAgainstFolderNoSoapIn" />
+      <wsdl:output message="tns:GetMaxFormNoAgainstFolderNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntoTblReceipt">
+      <wsdl:input message="tns:InsertIntoTblReceiptSoapIn" />
+      <wsdl:output message="tns:InsertIntoTblReceiptSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReceiptDoneCount">
+      <wsdl:input message="tns:UpdateReceiptDoneCountSoapIn" />
+      <wsdl:output message="tns:UpdateReceiptDoneCountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileSerier">
+      <wsdl:input message="tns:GetMobileSerierSoapIn" />
+      <wsdl:output message="tns:GetMobileSerierSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSkypackReceiptID">
+      <wsdl:input message="tns:UpdateSkypackReceiptIDSoapIn" />
+      <wsdl:output message="tns:UpdateSkypackReceiptIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckMobileReceiptDone">
+      <wsdl:input message="tns:CheckMobileReceiptDoneSoapIn" />
+      <wsdl:output message="tns:CheckMobileReceiptDoneSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDistributorList">
+      <wsdl:input message="tns:GetAllDistributorListSoapIn" />
+      <wsdl:output message="tns:GetAllDistributorListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCourierMasterDetails">
+      <wsdl:input message="tns:GetCourierMasterDetailsSoapIn" />
+      <wsdl:output message="tns:GetCourierMasterDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileDatailsFromSkyPackWithoutBatchNO">
+      <wsdl:input message="tns:GetMobileDatailsFromSkyPackWithoutBatchNOSoapIn" />
+      <wsdl:output message="tns:GetMobileDatailsFromSkyPackWithoutBatchNOSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntoTblReceiptWithoutBatch">
+      <wsdl:input message="tns:InsertIntoTblReceiptWithoutBatchSoapIn" />
+      <wsdl:output message="tns:InsertIntoTblReceiptWithoutBatchSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBlockedNumbers">
+      <wsdl:input message="tns:GetAllBlockedNumbersSoapIn" />
+      <wsdl:output message="tns:GetAllBlockedNumbersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckMobileReceiptAgainstFolder">
+      <wsdl:input message="tns:CheckMobileReceiptAgainstFolderSoapIn" />
+      <wsdl:output message="tns:CheckMobileReceiptAgainstFolderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDistributorsByRegion">
+      <wsdl:input message="tns:GetDistributorsByRegionSoapIn" />
+      <wsdl:output message="tns:GetDistributorsByRegionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getSimNoByMobileNo">
+      <wsdl:input message="tns:getSimNoByMobileNoSoapIn" />
+      <wsdl:output message="tns:getSimNoByMobileNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="updateIsSkypackReceiptDone">
+      <wsdl:input message="tns:updateIsSkypackReceiptDoneSoapIn" />
+      <wsdl:output message="tns:updateIsSkypackReceiptDoneSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getSkymailIndexNo">
+      <wsdl:input message="tns:getSkymailIndexNoSoapIn" />
+      <wsdl:output message="tns:getSkymailIndexNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDistributorsByRegion">
+      <wsdl:input message="tns:GetAllDistributorsByRegionSoapIn" />
+      <wsdl:output message="tns:GetAllDistributorsByRegionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateTblSMSDetails">
+      <wsdl:input message="tns:GenerateTblSMSDetailsSoapIn" />
+      <wsdl:output message="tns:GenerateTblSMSDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckCourierDetailsbyPickup">
+      <wsdl:input message="tns:CheckCourierDetailsbyPickupSoapIn" />
+      <wsdl:output message="tns:CheckCourierDetailsbyPickupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckDistributorFolderMappingDone">
+      <wsdl:input message="tns:CheckDistributorFolderMappingDoneSoapIn" />
+      <wsdl:output message="tns:CheckDistributorFolderMappingDoneSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRunnersByRegion">
+      <wsdl:input message="tns:GetRunnersByRegionSoapIn" />
+      <wsdl:output message="tns:GetRunnersByRegionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIfAlreadyMobileNoExists">
+      <wsdl:input message="tns:CheckIfAlreadyMobileNoExistsSoapIn" />
+      <wsdl:output message="tns:CheckIfAlreadyMobileNoExistsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckMobileReceiptAgainstFolderForm">
+      <wsdl:input message="tns:CheckMobileReceiptAgainstFolderFormSoapIn" />
+      <wsdl:output message="tns:CheckMobileReceiptAgainstFolderFormSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="BulkInsertIntotblReceipt">
+      <wsdl:input message="tns:BulkInsertIntotblReceiptSoapIn" />
+      <wsdl:output message="tns:BulkInsertIntotblReceiptSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsAcceptReceiptSoap" type="tns:wsAcceptReceiptSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetAllopenBox">
+      <soap:operation soapAction="http://tempuri.org/GetAllopenBox" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMAxCartonNo">
+      <soap:operation soapAction="http://tempuri.org/GetMAxCartonNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxFolderNo">
+      <soap:operation soapAction="http://tempuri.org/GetMaxFolderNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertBoxNORecord">
+      <soap:operation soapAction="http://tempuri.org/InsertBoxNORecord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDate">
+      <soap:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckFolderIsOpen">
+      <soap:operation soapAction="http://tempuri.org/CheckFolderIsOpen" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateFolderNORecord">
+      <soap:operation soapAction="http://tempuri.org/UpdateFolderNORecord" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMAxCartonNoAgainstRegion">
+      <soap:operation soapAction="http://tempuri.org/GetMAxCartonNoAgainstRegion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAcceptReeiptRegion">
+      <soap:operation soapAction="http://tempuri.org/GetAllAcceptReeiptRegion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBatchListBy">
+      <soap:operation soapAction="http://tempuri.org/GetBatchListBy" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileDatailsFromSkyPack">
+      <soap:operation soapAction="http://tempuri.org/GetMobileDatailsFromSkyPack" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxFormNoAgainstFolderNo">
+      <soap:operation soapAction="http://tempuri.org/GetMaxFormNoAgainstFolderNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntoTblReceipt">
+      <soap:operation soapAction="http://tempuri.org/InsertIntoTblReceipt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReceiptDoneCount">
+      <soap:operation soapAction="http://tempuri.org/UpdateReceiptDoneCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileSerier">
+      <soap:operation soapAction="http://tempuri.org/GetMobileSerier" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSkypackReceiptID">
+      <soap:operation soapAction="http://tempuri.org/UpdateSkypackReceiptID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckMobileReceiptDone">
+      <soap:operation soapAction="http://tempuri.org/CheckMobileReceiptDone" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDistributorList">
+      <soap:operation soapAction="http://tempuri.org/GetAllDistributorList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCourierMasterDetails">
+      <soap:operation soapAction="http://tempuri.org/GetCourierMasterDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileDatailsFromSkyPackWithoutBatchNO">
+      <soap:operation soapAction="http://tempuri.org/GetMobileDatailsFromSkyPackWithoutBatchNO" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntoTblReceiptWithoutBatch">
+      <soap:operation soapAction="http://tempuri.org/InsertIntoTblReceiptWithoutBatch" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBlockedNumbers">
+      <soap:operation soapAction="http://tempuri.org/GetAllBlockedNumbers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckMobileReceiptAgainstFolder">
+      <soap:operation soapAction="http://tempuri.org/CheckMobileReceiptAgainstFolder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDistributorsByRegion">
+      <soap:operation soapAction="http://tempuri.org/GetDistributorsByRegion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSimNoByMobileNo">
+      <soap:operation soapAction="http://tempuri.org/getSimNoByMobileNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateIsSkypackReceiptDone">
+      <soap:operation soapAction="http://tempuri.org/updateIsSkypackReceiptDone" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSkymailIndexNo">
+      <soap:operation soapAction="http://tempuri.org/getSkymailIndexNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDistributorsByRegion">
+      <soap:operation soapAction="http://tempuri.org/GetAllDistributorsByRegion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateTblSMSDetails">
+      <soap:operation soapAction="http://tempuri.org/GenerateTblSMSDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckCourierDetailsbyPickup">
+      <soap:operation soapAction="http://tempuri.org/CheckCourierDetailsbyPickup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckDistributorFolderMappingDone">
+      <soap:operation soapAction="http://tempuri.org/CheckDistributorFolderMappingDone" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRunnersByRegion">
+      <soap:operation soapAction="http://tempuri.org/GetRunnersByRegion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIfAlreadyMobileNoExists">
+      <soap:operation soapAction="http://tempuri.org/CheckIfAlreadyMobileNoExists" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckMobileReceiptAgainstFolderForm">
+      <soap:operation soapAction="http://tempuri.org/CheckMobileReceiptAgainstFolderForm" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BulkInsertIntotblReceipt">
+      <soap:operation soapAction="http://tempuri.org/BulkInsertIntotblReceipt" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsAcceptReceiptSoap12" type="tns:wsAcceptReceiptSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetAllopenBox">
+      <soap12:operation soapAction="http://tempuri.org/GetAllopenBox" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMAxCartonNo">
+      <soap12:operation soapAction="http://tempuri.org/GetMAxCartonNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxFolderNo">
+      <soap12:operation soapAction="http://tempuri.org/GetMaxFolderNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertBoxNORecord">
+      <soap12:operation soapAction="http://tempuri.org/InsertBoxNORecord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetServerDate">
+      <soap12:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckFolderIsOpen">
+      <soap12:operation soapAction="http://tempuri.org/CheckFolderIsOpen" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateFolderNORecord">
+      <soap12:operation soapAction="http://tempuri.org/UpdateFolderNORecord" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMAxCartonNoAgainstRegion">
+      <soap12:operation soapAction="http://tempuri.org/GetMAxCartonNoAgainstRegion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAcceptReeiptRegion">
+      <soap12:operation soapAction="http://tempuri.org/GetAllAcceptReeiptRegion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBatchListBy">
+      <soap12:operation soapAction="http://tempuri.org/GetBatchListBy" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileDatailsFromSkyPack">
+      <soap12:operation soapAction="http://tempuri.org/GetMobileDatailsFromSkyPack" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxFormNoAgainstFolderNo">
+      <soap12:operation soapAction="http://tempuri.org/GetMaxFormNoAgainstFolderNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntoTblReceipt">
+      <soap12:operation soapAction="http://tempuri.org/InsertIntoTblReceipt" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReceiptDoneCount">
+      <soap12:operation soapAction="http://tempuri.org/UpdateReceiptDoneCount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileSerier">
+      <soap12:operation soapAction="http://tempuri.org/GetMobileSerier" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSkypackReceiptID">
+      <soap12:operation soapAction="http://tempuri.org/UpdateSkypackReceiptID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckMobileReceiptDone">
+      <soap12:operation soapAction="http://tempuri.org/CheckMobileReceiptDone" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDistributorList">
+      <soap12:operation soapAction="http://tempuri.org/GetAllDistributorList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCourierMasterDetails">
+      <soap12:operation soapAction="http://tempuri.org/GetCourierMasterDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileDatailsFromSkyPackWithoutBatchNO">
+      <soap12:operation soapAction="http://tempuri.org/GetMobileDatailsFromSkyPackWithoutBatchNO" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntoTblReceiptWithoutBatch">
+      <soap12:operation soapAction="http://tempuri.org/InsertIntoTblReceiptWithoutBatch" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllBlockedNumbers">
+      <soap12:operation soapAction="http://tempuri.org/GetAllBlockedNumbers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckMobileReceiptAgainstFolder">
+      <soap12:operation soapAction="http://tempuri.org/CheckMobileReceiptAgainstFolder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDistributorsByRegion">
+      <soap12:operation soapAction="http://tempuri.org/GetDistributorsByRegion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSimNoByMobileNo">
+      <soap12:operation soapAction="http://tempuri.org/getSimNoByMobileNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateIsSkypackReceiptDone">
+      <soap12:operation soapAction="http://tempuri.org/updateIsSkypackReceiptDone" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getSkymailIndexNo">
+      <soap12:operation soapAction="http://tempuri.org/getSkymailIndexNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllDistributorsByRegion">
+      <soap12:operation soapAction="http://tempuri.org/GetAllDistributorsByRegion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateTblSMSDetails">
+      <soap12:operation soapAction="http://tempuri.org/GenerateTblSMSDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckCourierDetailsbyPickup">
+      <soap12:operation soapAction="http://tempuri.org/CheckCourierDetailsbyPickup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckDistributorFolderMappingDone">
+      <soap12:operation soapAction="http://tempuri.org/CheckDistributorFolderMappingDone" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRunnersByRegion">
+      <soap12:operation soapAction="http://tempuri.org/GetRunnersByRegion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIfAlreadyMobileNoExists">
+      <soap12:operation soapAction="http://tempuri.org/CheckIfAlreadyMobileNoExists" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckMobileReceiptAgainstFolderForm">
+      <soap12:operation soapAction="http://tempuri.org/CheckMobileReceiptAgainstFolderForm" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="BulkInsertIntotblReceipt">
+      <soap12:operation soapAction="http://tempuri.org/BulkInsertIntotblReceipt" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsAcceptReceipt">
+    <wsdl:port name="wsAcceptReceiptSoap" binding="tns:wsAcceptReceiptSoap">
+      <soap:address location="http://localhost:52901/WebService/wsAcceptReceipt.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsAcceptReceiptSoap12" binding="tns:wsAcceptReceiptSoap12">
+      <soap12:address location="http://localhost:52901/WebService/wsAcceptReceipt.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

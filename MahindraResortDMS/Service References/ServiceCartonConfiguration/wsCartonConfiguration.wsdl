@@ -1,0 +1,355 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetServerDate">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetServerDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetServerDateResult" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAllAgencies">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetAllAgenciesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAllAgenciesResult" type="tns:ArrayOfTblAgencyMaster" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblAgencyMaster">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblAgencyMaster" nillable="true" type="tns:tblAgencyMaster" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="tblAgencyMaster">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="AgencyID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="AgencyName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCartonConfigurationByAgencyId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AgencyId" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCartonConfigurationByAgencyIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCartonConfigurationByAgencyIdResult" type="tns:tblCartonConfiguration" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="tblCartonConfiguration">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="AgencyID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CAFStatusID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderSize" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormSize" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedBy" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreatedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Active" nillable="true" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertIntotblCartonConfiguration">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objtoinsert" type="tns:tblCartonConfiguration" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InsertIntotblCartonConfigurationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertIntotblCartonConfigurationResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateIntotblCartonConfiguration">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objtoUpdate" type="tns:tblCartonConfiguration" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateIntotblCartonConfigurationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateIntotblCartonConfigurationResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCartonConfiguration">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetCartonConfigurationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCartonConfigurationResult" type="tns:ArrayOfV_CartonConfiguration" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfV_CartonConfiguration">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="V_CartonConfiguration" nillable="true" type="tns:V_CartonConfiguration" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="V_CartonConfiguration">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ID" nillable="true" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="AgencyID" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CAFStatusID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="CAFStatus" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FolderSize" nillable="true" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="FormSize" nillable="true" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="lblFolder" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertOrUpdatetblCartonConfiguration">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="objListToUpdate" type="tns:ArrayOfTblCartonConfiguration" />
+            <s:element minOccurs="1" maxOccurs="1" name="ModifiedBy" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="ModifiedOn" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="formSize" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfTblCartonConfiguration">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="tblCartonConfiguration" nillable="true" type="tns:tblCartonConfiguration" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertOrUpdatetblCartonConfigurationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertOrUpdatetblCartonConfigurationResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetServerDateSoapIn">
+    <wsdl:part name="parameters" element="tns:GetServerDate" />
+  </wsdl:message>
+  <wsdl:message name="GetServerDateSoapOut">
+    <wsdl:part name="parameters" element="tns:GetServerDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAllAgenciesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAllAgencies" />
+  </wsdl:message>
+  <wsdl:message name="GetAllAgenciesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAllAgenciesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCartonConfigurationByAgencyIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCartonConfigurationByAgencyId" />
+  </wsdl:message>
+  <wsdl:message name="GetCartonConfigurationByAgencyIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCartonConfigurationByAgencyIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertIntotblCartonConfigurationSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertIntotblCartonConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="InsertIntotblCartonConfigurationSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertIntotblCartonConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateIntotblCartonConfigurationSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateIntotblCartonConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="UpdateIntotblCartonConfigurationSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateIntotblCartonConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCartonConfigurationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCartonConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="GetCartonConfigurationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCartonConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:message name="InsertOrUpdatetblCartonConfigurationSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertOrUpdatetblCartonConfiguration" />
+  </wsdl:message>
+  <wsdl:message name="InsertOrUpdatetblCartonConfigurationSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertOrUpdatetblCartonConfigurationResponse" />
+  </wsdl:message>
+  <wsdl:portType name="wsCartonConfigurationSoap">
+    <wsdl:operation name="GetServerDate">
+      <wsdl:input message="tns:GetServerDateSoapIn" />
+      <wsdl:output message="tns:GetServerDateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAgencies">
+      <wsdl:input message="tns:GetAllAgenciesSoapIn" />
+      <wsdl:output message="tns:GetAllAgenciesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCartonConfigurationByAgencyId">
+      <wsdl:input message="tns:GetCartonConfigurationByAgencyIdSoapIn" />
+      <wsdl:output message="tns:GetCartonConfigurationByAgencyIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntotblCartonConfiguration">
+      <wsdl:input message="tns:InsertIntotblCartonConfigurationSoapIn" />
+      <wsdl:output message="tns:InsertIntotblCartonConfigurationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIntotblCartonConfiguration">
+      <wsdl:input message="tns:UpdateIntotblCartonConfigurationSoapIn" />
+      <wsdl:output message="tns:UpdateIntotblCartonConfigurationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCartonConfiguration">
+      <wsdl:input message="tns:GetCartonConfigurationSoapIn" />
+      <wsdl:output message="tns:GetCartonConfigurationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertOrUpdatetblCartonConfiguration">
+      <wsdl:input message="tns:InsertOrUpdatetblCartonConfigurationSoapIn" />
+      <wsdl:output message="tns:InsertOrUpdatetblCartonConfigurationSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsCartonConfigurationSoap" type="tns:wsCartonConfigurationSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetServerDate">
+      <soap:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAgencies">
+      <soap:operation soapAction="http://tempuri.org/GetAllAgencies" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCartonConfigurationByAgencyId">
+      <soap:operation soapAction="http://tempuri.org/GetCartonConfigurationByAgencyId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntotblCartonConfiguration">
+      <soap:operation soapAction="http://tempuri.org/InsertIntotblCartonConfiguration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIntotblCartonConfiguration">
+      <soap:operation soapAction="http://tempuri.org/UpdateIntotblCartonConfiguration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCartonConfiguration">
+      <soap:operation soapAction="http://tempuri.org/GetCartonConfiguration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertOrUpdatetblCartonConfiguration">
+      <soap:operation soapAction="http://tempuri.org/InsertOrUpdatetblCartonConfiguration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsCartonConfigurationSoap12" type="tns:wsCartonConfigurationSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetServerDate">
+      <soap12:operation soapAction="http://tempuri.org/GetServerDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAllAgencies">
+      <soap12:operation soapAction="http://tempuri.org/GetAllAgencies" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCartonConfigurationByAgencyId">
+      <soap12:operation soapAction="http://tempuri.org/GetCartonConfigurationByAgencyId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertIntotblCartonConfiguration">
+      <soap12:operation soapAction="http://tempuri.org/InsertIntotblCartonConfiguration" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIntotblCartonConfiguration">
+      <soap12:operation soapAction="http://tempuri.org/UpdateIntotblCartonConfiguration" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCartonConfiguration">
+      <soap12:operation soapAction="http://tempuri.org/GetCartonConfiguration" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertOrUpdatetblCartonConfiguration">
+      <soap12:operation soapAction="http://tempuri.org/InsertOrUpdatetblCartonConfiguration" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsCartonConfiguration">
+    <wsdl:port name="wsCartonConfigurationSoap" binding="tns:wsCartonConfigurationSoap">
+      <soap:address location="http://localhost:52901/WebService/wsCartonConfiguration.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsCartonConfigurationSoap12" binding="tns:wsCartonConfigurationSoap12">
+      <soap12:address location="http://localhost:52901/WebService/wsCartonConfiguration.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

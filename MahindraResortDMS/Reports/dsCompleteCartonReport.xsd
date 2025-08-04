@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="dsCompleteCartonReport" targetNamespace="http://tempuri.org/dsCompleteCartonReport.xsd" xmlns:mstns="http://tempuri.org/dsCompleteCartonReport.xsd" xmlns="http://tempuri.org/dsCompleteCartonReport.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections>
+          <Connection AppSettingsObjectName="Settings" AppSettingsPropertyName="IdeaMPChurnConnectionString" ConnectionStringObject="" IsAppSettingsProperty="true" Modifier="Assembly" Name="IdeaMPChurnConnectionString (Settings)" ParameterPrefix="@" PropertyReference="ApplicationSettings.MahindraResortDMS.UI.Properties.Settings.GlobalReference.Default.IdeaMPChurnConnectionString" Provider="System.Data.SqlClient" />
+        </Connections>
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="dsCompleteCartonReport" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:EnableTableAdapterManager="true" msprop:Generator_DataSetName="dsCompleteCartonReport" msprop:Generator_UserDSName="dsCompleteCartonReport">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="STP_Reports_CompleteCartonReport" msprop:Generator_TableClassName="STP_Reports_CompleteCartonReportDataTable" msprop:Generator_TableVarName="tableSTP_Reports_CompleteCartonReport" msprop:Generator_TablePropName="STP_Reports_CompleteCartonReport" msprop:Generator_RowDeletingName="STP_Reports_CompleteCartonReportRowDeleting" msprop:Generator_RowChangingName="STP_Reports_CompleteCartonReportRowChanging" msprop:Generator_RowEvHandlerName="STP_Reports_CompleteCartonReportRowChangeEventHandler" msprop:Generator_RowDeletedName="STP_Reports_CompleteCartonReportRowDeleted" msprop:Generator_UserTableName="STP_Reports_CompleteCartonReport" msprop:Generator_RowChangedName="STP_Reports_CompleteCartonReportRowChanged" msprop:Generator_RowEvArgName="STP_Reports_CompleteCartonReportRowChangeEvent" msprop:Generator_RowClassName="STP_Reports_CompleteCartonReportRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CartonNo" msprop:Generator_ColumnVarNameInTable="columnCartonNo" msprop:Generator_ColumnPropNameInRow="CartonNo" msprop:Generator_ColumnPropNameInTable="CartonNoColumn" msprop:Generator_UserColumnName="CartonNo" type="xs:long" />
+              <xs:element name="FolderNo" msprop:Generator_ColumnVarNameInTable="columnFolderNo" msprop:Generator_ColumnPropNameInRow="FolderNo" msprop:Generator_ColumnPropNameInTable="FolderNoColumn" msprop:Generator_UserColumnName="FolderNo" type="xs:long" />
+              <xs:element name="FormNo" msprop:Generator_ColumnVarNameInTable="columnFormNo" msprop:Generator_ColumnPropNameInRow="FormNo" msprop:Generator_ColumnPropNameInTable="FormNoColumn" msprop:Generator_UserColumnName="FormNo" type="xs:long" minOccurs="0" />
+              <xs:element name="FolderCreatedDate" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnFolderCreatedDate" msprop:Generator_ColumnPropNameInRow="FolderCreatedDate" msprop:Generator_ColumnPropNameInTable="FolderCreatedDateColumn" msprop:Generator_UserColumnName="FolderCreatedDate" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="8000" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="FolderCreatedBy" msdata:ReadOnly="true" msprop:Generator_ColumnVarNameInTable="columnFolderCreatedBy" msprop:Generator_ColumnPropNameInRow="FolderCreatedBy" msprop:Generator_ColumnPropNameInTable="FolderCreatedByColumn" msprop:Generator_UserColumnName="FolderCreatedBy" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="101" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+              <xs:element name="CAFStatus" msprop:Generator_ColumnVarNameInTable="columnCAFStatus" msprop:Generator_ColumnPropNameInRow="CAFStatus" msprop:Generator_ColumnPropNameInTable="CAFStatusColumn" msprop:Generator_UserColumnName="CAFStatus" minOccurs="0">
+                <xs:simpleType>
+                  <xs:restriction base="xs:string">
+                    <xs:maxLength value="10" />
+                  </xs:restriction>
+                </xs:simpleType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+    <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+      <xs:selector xpath=".//mstns:STP_Reports_CompleteCartonReport" />
+      <xs:field xpath="mstns:CartonNo" />
+      <xs:field xpath="mstns:FolderNo" />
+    </xs:unique>
+  </xs:element>
+</xs:schema>
